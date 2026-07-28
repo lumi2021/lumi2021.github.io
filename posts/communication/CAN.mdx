@@ -1,0 +1,28 @@
+---
+sidebar_position: 1
+---
+
+# Barramento e protocolo CAN
+
+O barramento CAN (Controller Area Network) é um sistema de comunicação usado principalmente em veículos
+que permite que diferentes unidades de controle se comuniquem entre si sem depender de um computador-mestre.
+
+O barramento é desenhado para permitir uma comunicação segura e confiável entre dispositivos com diferentes
+prioridades, permitindo que a comunicação de um sistema secundário não comprometa a função de um sistema
+que proporcione a segurança do passageiro do veículo.
+
+Carros modernos costumam até 70 dispositivos, todos se comunicando através do mesmo barramento CAN.
+
+## Design
+
+CAN é um protocolo de comunicação baseado em broadcast e orientado a troca de mensagens.
+
+O barramento é composto de ECUs (Electronic Control Unit, também chamados de nós CAN), todos conectados
+em paralelo a um par de fios: CAN High e CAN Low.
+
+Todo ECU pode ouvir e transmitir informações de e para qualquer outro ECU dentro do barramento. Cabe a cada
+dispositivo individualmente decidir quando enviar uma transmissão e, da mesma forma, se uma transmissão é
+útil para o dispositivo, manipulando-a de acordo.
+
+Para controlar o trafego e priorizar alguns sistemas, o protocolo possui um sistema de arbitragem ao qual
+

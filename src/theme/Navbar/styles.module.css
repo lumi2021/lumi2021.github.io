@@ -1,0 +1,7 @@
+.navbar {
+    position: fixed;
+
+    background-color: var(--ifm-navbar-background-color);
+    height: 100%;
+    width: var(--ifm-navbar-width);
+}

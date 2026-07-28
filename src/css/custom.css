@@ -1,0 +1,108 @@
+:root {
+  --ifm-navbar-width: 4rem;
+  --ifm-navbar-height: 30px;
+
+  --ifm-navbar-background-color: transparent;
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-padding-vertical: 0;
+  --ifm-navbar-padding-horizontal: 0;
+}
+
+
+[data-theme='light'] {
+  /* Desktop & Base */
+  --desktop-bg: #e2e8f0;
+  --ifm-font-color-base: #1e293b;
+  --ifm-color-content-secondary: #64748b;
+
+  /* Cores Principais / Brand */
+  --ifm-color-primary: #2563eb;
+  --ifm-color-primary-dark: #1d4ed8;
+  --ifm-color-primary-darker: #1e40af;
+  --ifm-color-primary-darkest: #1e3a8a;
+  --ifm-color-primary-light: #3b82f6;
+  --ifm-color-primary-lighter: #60a5fa;
+  --ifm-color-primary-lightest: #93c5fd;
+
+  /* Janela & Superfícies */
+  --window-bg: rgb(255, 255, 255);
+  --window-bg-surface: #ffffff;
+  --window-border: rgba(0, 0, 0, 0.12);
+  --window-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* Barra de Título (Header da Janela) */
+  --titlebar-bg: rgba(241, 245, 249, 0.9);
+  --titlebar-text: #334155;
+  --titlebar-border: rgba(0, 0, 0, 0.06);
+
+  /* Estado Inativo (Janela fora de foco) */
+  --window-inactive-opacity: 0.75;
+  --titlebar-inactive-bg: #f8fafc;
+  --titlebar-inactive-text: #94a3b8;
+
+  /* Botões de Controle da Janela */
+  --win-btn-close: #ff5f56;
+  --win-btn-minimize: #ffbd2e;
+  --win-btn-maximize: #27c93f;
+  --win-btn-hover: rgba(0, 0, 0, 0.08);
+
+  /* Barra de Tarefas / Dock & Navbar */
+  --ifm-navbar-background-color: rgba(255, 255, 255, 0.8);
+  --ifm-navbar-link-color: #334155;
+  --ifm-navbar-link-hover-color: var(--ifm-color-primary);
+  --ifm-footer-background-color: #0f172a;
+
+  /* Divisores & Linhas */
+  --ifm-toc-border-color: #cbd5e1;
+  --ifm-hr-border-color: #cbd5e1;
+  --ifm-global-border-color: #cbd5e1;
+}
+
+[data-theme='dark'] {
+  /* Desktop & Base */
+  --desktop-bg: #0f172a;
+  --ifm-font-color-base: #f8fafc;
+  --ifm-color-content-secondary: #94a3b8;
+
+  /* Cores Principais / Brand */
+  --ifm-color-primary: #38bdf8;
+  --ifm-color-primary-dark: #0284c7;
+  --ifm-color-primary-darker: #0369a1;
+  --ifm-color-primary-darkest: #075985;
+  --ifm-color-primary-light: #60a5fa;
+  --ifm-color-primary-lighter: #93c5fd;
+  --ifm-color-primary-lightest: #bfdbfe;
+
+  /* Janela & Superfícies */
+  --window-bg: rgb(30, 41, 59);
+  --window-bg-surface: #1e293b;
+  --window-border: rgba(255, 255, 255, 0.1);
+  --window-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  /* Barra de Título (Header da Janela) */
+  --titlebar-bg: rgba(15, 23, 42, 0.7);
+  --titlebar-text: #e2e8f0;
+  --titlebar-border: rgba(255, 255, 255, 0.05);
+
+  /* Estado Inativo (Janela fora de foco) */
+  --window-inactive-opacity: 0.65;
+  --titlebar-inactive-bg: #0f172a;
+  --titlebar-inactive-text: #64748b;
+
+  /* Botões de Controle da Janela */
+  --win-btn-close: #ff5f56;
+  --win-btn-minimize: #ffbd2e;
+  --win-btn-maximize: #27c93f;
+  --win-btn-hover: rgba(255, 255, 255, 0.12);
+
+  /* Barra de Tarefas / Dock & Navbar */
+  --ifm-navbar-background-color: rgba(15, 23, 42, 0.8);
+  --ifm-navbar-link-color: #f8fafc;
+  --ifm-navbar-link-hover-color: var(--ifm-color-primary);
+  --ifm-footer-background-color: #020617;
+
+  /* Divisores & Linhas */
+  --ifm-toc-border-color: #334155;
+  --ifm-hr-border-color: #334155;
+  --ifm-global-border-color: #334155;
+}
