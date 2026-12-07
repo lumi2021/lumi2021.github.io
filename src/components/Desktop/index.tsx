@@ -163,8 +163,9 @@ export default function Desktop() {
                                 if (e.key === 'Enter') launch(kind);
                             }}
                             onClick={(e) => {
-                                // Toque em tela sensível: um toque basta.
-                                if (e.detail === 1 && mobile) launch(kind);
+                                // Touch screens have no double click: a single tap opens it.
+                                const touch = window.matchMedia('(pointer: coarse)').matches;
+                                if (e.detail === 1 && (mobile || touch)) launch(kind);
                             }}
                         >
                             <AppIcon kind={kind} size={52} />

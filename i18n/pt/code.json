@@ -490,5 +490,8 @@
   "theme.tags.tagsPageTitle": {
     "message": "Etiquetas",
     "description": "The title of the tag list page"
+  },
+  "navbar.menu": {
+    "message": "Abrir menu de navegação"
   }
 }

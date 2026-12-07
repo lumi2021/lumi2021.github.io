@@ -94,3 +94,16 @@ p {
     font-weight: 700;
     text-decoration: none;
 }
+
+/* The docs sidebar only collapses into a drawer below 997px, so the toggle only exists there. */
+.nav_menu {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+@media (min-width: 997px) {
+    .nav_menu {
+        display: none;
+    }
+}

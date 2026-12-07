@@ -1,5 +1,5 @@
 import React, { type ReactNode } from "react";
-import { FaGithub, FaFileAlt, FaNewspaper } from "react-icons/fa";
+import { FaBars, FaGithub, FaFileAlt, FaNewspaper } from "react-icons/fa";
 import {
     splitNavbarItems,
     useNavbarMobileSidebar,
@@ -34,6 +34,18 @@ export default function NavbarContent(): ReactNode {
 
             <div className={clsx(styles.items_container, styles.items_center)}>
         
+                {!mobileSidebar.disabled && (
+                    <button
+                        type="button"
+                        className={clsx(styles.nav_link, styles.nav_app, styles.nav_menu)}
+                        aria-label={translate({ id: 'navbar.menu', message: 'Open navigation menu' })}
+                        aria-expanded={mobileSidebar.shown}
+                        onClick={mobileSidebar.toggle}
+                    >
+                        <FaBars size={30} />
+                    </button>
+                )}
+
                 <Link to="/posts" className={clsx(styles.nav_link, styles.nav_app)}>
                     <FaFileAlt size={35} />
                 </Link>
