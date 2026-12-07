@@ -23,7 +23,8 @@
 
   .sidebarViewport {
     top: var(--ifm-navbar-height);
-    position: fixed;
-    height: 100%;
+    position: sticky;
+    /* viewport minus title bar and the 46px taskbar */
+    height: calc(100vh - var(--ifm-navbar-height) - 46px);
   }
 }

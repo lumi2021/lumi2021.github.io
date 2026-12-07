@@ -2,7 +2,7 @@
  * Tokens do desktop. Tema claro = "Aero" (Vista/XP, vidro azul).
  * Tema escuro = vidro escuro, mais próximo de um compositor Linux moderno.
  */
-.desktop {
+.theme {
     --dk-accent: #2b7de9;
     --dk-accent-soft: rgba(43, 125, 233, 0.3);
     --dk-glass: rgba(120, 175, 235, 0.55);
@@ -22,18 +22,25 @@
     --dk-term-bg: #0d1117;
     --dk-term-text: #c9d1d9;
     --dk-shadow: 0 14px 40px rgba(10, 30, 70, 0.45);
+    --dk-titlebar-solid: #82b4ef;
+}
 
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    user-select: none;
-    -webkit-user-select: none;
+/* Font for the chrome (taskbar, menus, title bars); page content keeps the site fonts. */
+.chrome {
     font-family: 'Segoe UI', 'Noto Sans', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
     font-size: 14px;
     color: var(--dk-body-text);
 }
 
-:global([data-theme='dark']) .desktop {
+.desktop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+:global([data-theme='dark']) .theme {
     --dk-accent: #5aa2ff;
     --dk-accent-soft: rgba(90, 162, 255, 0.3);
     --dk-glass: rgba(30, 38, 62, 0.62);
@@ -52,6 +59,7 @@
     --dk-term-bg: #070a10;
     --dk-term-text: #d4dcec;
     --dk-shadow: 0 16px 44px rgba(0, 0, 0, 0.6);
+    --dk-titlebar-solid: #1a2240;
 }
 
 /* ---- papel de parede ---- */

@@ -1,6 +1,6 @@
 :root {
-  --ifm-navbar-width: 4rem;
-  --ifm-navbar-height: 30px;
+  /* Pages override --ifm-navbar-height to (window gap + title bar); see pageshell.module.css. */
+  --ifm-navbar-height: 38px;
 
   --ifm-navbar-background-color: transparent;
   --ifm-navbar-shadow: none;
@@ -105,4 +105,9 @@
   --ifm-toc-border-color: #334155;
   --ifm-hr-border-color: #334155;
   --ifm-global-border-color: #334155;
+}
+
+/* The taskbar is 46px tall: keep the back-to-top button above it. */
+.theme-back-to-top-button {
+  bottom: calc(46px + 1rem);
 }

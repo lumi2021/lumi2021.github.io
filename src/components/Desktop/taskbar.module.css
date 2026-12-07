@@ -214,3 +214,10 @@
         display: none;
     }
 }
+
+/* Docs drawer toggle: the sidebar only collapses into a drawer below 997px. */
+@media (min-width: 997px) {
+    .menuBtn {
+        display: none;
+    }
+}

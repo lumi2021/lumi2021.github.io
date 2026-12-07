@@ -6,7 +6,6 @@ import DocRootLayoutMain from "@theme/DocRoot/Layout/Main";
 import type { Props } from "@theme/DocRoot/Layout";
 
 import styles from "./styles.module.css";
-import { Window } from "@site/src/components/Window";
 
 export default function DocRootLayout({ children }: Props): ReactNode {
     const sidebar = useDocsSidebar();
@@ -15,8 +14,6 @@ export default function DocRootLayout({ children }: Props): ReactNode {
     return (
         <div className={styles.docsWrapper}>
             <BackToTopButton />
-            <Window title="Doc" maximized />
-
             <div className={styles.docRoot}>
                 {sidebar && (
                     <DocRootLayoutSidebar

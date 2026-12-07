@@ -3,24 +3,6 @@ body {
     height: 100%;
 }
 
-.rootWrapper {
-    display: flex;
-    flex-direction: row;
-    
-    overflow-y: auto !important;
-    height: 100vh;
-}
-
-.contentWrapper {
-    flex: 1 0 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-    width: calc(100% - var(--ifm-navbar-width));
-    margin-left: var(--ifm-navbar-width);
-}
-
 .fullscreen {
     position: fixed;
     inset: 0;

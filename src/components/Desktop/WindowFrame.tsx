@@ -1,6 +1,5 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { translate } from '@docusaurus/Translate';
 import {
     VscChromeClose,
     VscChromeMaximize,
@@ -8,6 +7,7 @@ import {
     VscChromeRestore,
 } from 'react-icons/vsc';
 import { AppIcon } from './icons';
+import { WINDOW_LABELS } from './labels';
 import { MIN_H, MIN_W, SNAP_EDGE, clampPosition, modeRect } from './geometry';
 import type { AppId, Mode, Rect, Size, WinState } from './types';
 import styles from './window.module.css';
@@ -183,7 +183,7 @@ export function WindowFrame({
                 <AppIcon kind={app} size={18} />
                 <span className={styles.title}>{title}</span>
                 <div className={styles.controls}>
-                    <button type="button" className={styles.ctl} aria-label={translate({ id: 'window.minimize', message: 'Minimize' })} onClick={onMinimize}>
+                    <button type="button" className={styles.ctl} aria-label={WINDOW_LABELS.minimize} onClick={onMinimize}>
                         <VscChromeMinimize />
                     </button>
                     {!mobile && (
@@ -191,9 +191,7 @@ export function WindowFrame({
                             type="button"
                             className={styles.ctl}
                             aria-label={
-                                mode === 'maximized'
-                                    ? translate({ id: 'window.restore', message: 'Restore' })
-                                    : translate({ id: 'window.maximize', message: 'Maximize' })
+                                mode === 'maximized' ? WINDOW_LABELS.restore : WINDOW_LABELS.maximize
                             }
                             onClick={toggleMax}
                         >
@@ -203,7 +201,7 @@ export function WindowFrame({
                     <button
                         type="button"
                         className={clsx(styles.ctl, styles.ctlClose)}
-                        aria-label={translate({ id: 'window.close', message: 'Close' })}
+                        aria-label={WINDOW_LABELS.close}
                         onClick={onClose}
                     >
                         <VscChromeClose />

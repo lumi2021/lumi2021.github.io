@@ -161,9 +161,6 @@
   "terminal.notFound": {
     "message": "{cmd}: comando não encontrado"
   },
-  "navbar.home": {
-    "message": "Início"
-  },
   "theme.NavBar.navAriaLabel": {
     "message": "Navegação principal",
     "description": "The ARIA label for the main navigation"
@@ -491,7 +488,10 @@
     "message": "Etiquetas",
     "description": "The title of the tag list page"
   },
-  "navbar.menu": {
+  "shell.page": {
+    "message": "Página"
+  },
+  "taskbar.menu": {
     "message": "Abrir menu de navegação"
   }
 }

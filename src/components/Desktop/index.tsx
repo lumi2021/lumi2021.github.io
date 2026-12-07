@@ -39,6 +39,7 @@ export default function Desktop() {
     const [selectedIcon, setSelectedIcon] = useState<IconKind | null>(null);
 
     const areaRef = useRef<HTMLDivElement>(null);
+    const handledOpen = useRef(false);
     const boundsRef = useRef(bounds);
     boundsRef.current = bounds;
 
@@ -60,6 +61,15 @@ export default function Desktop() {
             setBounds((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
         };
         measure();
+
+        // Pages (docs, blog) open apps here through /?open=<app>.
+        const wanted = new URLSearchParams(history.location.search).get('open');
+        if (wanted && !handledOpen.current && (['about', 'projects', 'terminal'] as string[]).includes(wanted)) {
+            handledOpen.current = true;
+            dispatch({ type: 'open', app: wanted as AppId, bounds: { w: el.clientWidth, h: el.clientHeight } });
+            history.replace(history.location.pathname);
+        }
+
         const ro = new ResizeObserver(measure);
         ro.observe(el);
         return () => ro.disconnect();
@@ -144,7 +154,7 @@ export default function Desktop() {
     };
 
     return (
-        <div className={styles.desktop} onPointerDown={() => setSelectedIcon(null)}>
+        <div className={clsx(styles.theme, styles.chrome, styles.desktop)} onPointerDown={() => setSelectedIcon(null)}>
             <Wallpaper />
 
             <div ref={areaRef} className={styles.area}>

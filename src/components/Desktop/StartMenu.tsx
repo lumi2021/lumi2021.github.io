@@ -42,9 +42,11 @@ const isApp = (k: IconKind): k is AppId =>
 interface Props {
     actions: DesktopActions;
     onClose(): void;
+    /** The home desktop has windows to close; page windows do not. */
+    canCloseAll?: boolean;
 }
 
-export function StartMenu({ actions, onClose }: Props) {
+export function StartMenu({ actions, onClose, canCloseAll = true }: Props) {
     const [query, setQuery] = useState('');
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -148,16 +150,18 @@ export function StartMenu({ actions, onClose }: Props) {
                         >
                             {translate({ id: 'start.toggleTheme', message: 'Toggle theme' })}
                         </button>
-                        <button
-                            type="button"
-                            className={styles.footBtn}
-                            onClick={() => {
-                                actions.closeAll();
-                                onClose();
-                            }}
-                        >
-                            {translate({ id: 'start.closeAll', message: 'Close all windows' })}
-                        </button>
+                        {canCloseAll && (
+                            <button
+                                type="button"
+                                className={styles.footBtn}
+                                onClick={() => {
+                                    actions.closeAll();
+                                    onClose();
+                                }}
+                            >
+                                {translate({ id: 'start.closeAll', message: 'Close all windows' })}
+                            </button>
+                        )}
                     </div>
                 </div>
             </div>

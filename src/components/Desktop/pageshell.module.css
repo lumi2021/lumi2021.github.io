@@ -1,0 +1,116 @@
+/*
+ * Shell for every page except the home (docs, blog, 404): the same desktop, with the page
+ * shown inside one large glass window. The document scrolls (not the window body), so
+ * Docusaurus features that listen to window scroll keep working: sticky sidebar, TOC highlight.
+ */
+.shell {
+    position: relative;
+    min-height: 100vh;
+}
+
+.wallpaper {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.page {
+    --page-gap: 6px;
+    /* Docusaurus offsets sticky elements and anchors by this: gap + title bar height. */
+    --ifm-navbar-height: calc(var(--page-gap) + 32px);
+
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: var(--page-gap) var(--page-gap) calc(46px + var(--page-gap));
+}
+
+.page.pageMax {
+    --page-gap: 0px;
+}
+
+@media (max-width: 640px) {
+    .page {
+        --page-gap: 0px;
+    }
+}
+
+/* window.module.css makes frames absolute/animated; here the frame is part of the page flow. */
+.page .frame {
+    position: relative;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    animation: none;
+    transition: none;
+    /* backdrop-filter on the frame would trap position: fixed descendants (back to top). */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* The blur lives on a pseudo-element so it does not affect the frame's descendants. */
+.page .frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    pointer-events: none;
+}
+
+.page .titlebar {
+    position: sticky;
+    top: var(--page-gap);
+    z-index: 5;
+    margin: 0 -6px;
+    padding: 0 6px 0 10px;
+    border-radius: 8px 8px 0 0;
+    background-color: var(--dk-titlebar-solid);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+}
+
+.page.pageMax .titlebar,
+.page.pageMax .frame {
+    border-radius: 0;
+}
+
+@media (max-width: 640px) {
+    .page .titlebar,
+    .page .frame {
+        border-radius: 0;
+    }
+
+    /* Maximize makes no sense when the page already fills the screen. */
+    .maxBtn {
+        display: none;
+    }
+}
+
+.page .body {
+    flex: 1 0 auto;
+    min-height: 0;
+    overflow: visible;
+    --ifm-background-color: var(--dk-body-bg);
+    --ifm-background-surface-color: var(--dk-body-bg);
+    background-color: var(--dk-body-bg);
+}
+
+/* Fixed layer for the taskbar and start menu (the shell itself scrolls with the document). */
+.layer {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.layer > * {
+    pointer-events: auto;
+}

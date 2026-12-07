@@ -2,7 +2,7 @@
   .sidebar {
     display: flex;
     flex-direction: column;
-    height: calc(100% - var(--ifm-navbar-height));
+    height: 100%;
     width: var(--doc-sidebar-width);
     border-right: 1px solid var(--ifm-toc-border-color);
   }
