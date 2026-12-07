@@ -7,18 +7,27 @@ import {
 
 import styles from "./styles.module.css";
 import Link from "@docusaurus/Link";
+import useBaseUrl from "@docusaurus/useBaseUrl";
+import { translate } from "@docusaurus/Translate";
+import LocaleSwitch from "@site/src/components/LocaleSwitch";
 import NavbarColorModeToggle from "../ColorModeToggle";
 import clsx from "clsx";
 
 export default function NavbarContent(): ReactNode {
     const mobileSidebar = useNavbarMobileSidebar();
+    const logoUrl = useBaseUrl("img/logo.svg");
 
     return (
         <div className={styles.navbar_content}>
 
             <div className={clsx(styles.items_container, styles.items_top)}>
-                
-                <Link to="/" className={clsx(styles.nav_link, styles.nav_home)}>
+
+                <Link
+                    to="/"
+                    aria-label={translate({ id: 'navbar.home', message: 'Home' })}
+                    className={clsx(styles.nav_link, styles.nav_home)}
+                    style={{ backgroundImage: `url(${logoUrl})` }}
+                >
                 </Link>
 
             </div>
@@ -42,6 +51,7 @@ export default function NavbarContent(): ReactNode {
                 >
                     <FaGithub size={35} />
                 </Link>
+                <LocaleSwitch className={clsx(styles.nav_link, styles.nav_dock, styles.nav_lang)} />
                 <NavbarColorModeToggle className={clsx(styles.nav_dock)} />
             </div>
 

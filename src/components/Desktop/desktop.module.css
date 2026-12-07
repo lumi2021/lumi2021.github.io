@@ -1,0 +1,158 @@
+/*
+ * Tokens do desktop. Tema claro = "Aero" (Vista/XP, vidro azul).
+ * Tema escuro = vidro escuro, mais próximo de um compositor Linux moderno.
+ */
+.desktop {
+    --dk-accent: #2b7de9;
+    --dk-accent-soft: rgba(43, 125, 233, 0.3);
+    --dk-glass: rgba(120, 175, 235, 0.55);
+    --dk-glass-focus: rgba(88, 150, 232, 0.72);
+    --dk-glass-edge: rgba(255, 255, 255, 0.65);
+    --dk-title-text: #08203f;
+    --dk-title-glow: 0 0 8px rgba(255, 255, 255, 0.9);
+    --dk-body-bg: #f6f8fc;
+    --dk-body-text: #1b2433;
+    --dk-body-muted: #5b6678;
+    --dk-body-line: rgba(0, 0, 0, 0.1);
+    --dk-body-hover: rgba(43, 125, 233, 0.1);
+    --dk-taskbar: linear-gradient(180deg, rgba(120, 175, 235, 0.72), rgba(36, 90, 170, 0.82));
+    --dk-taskbar-text: #fff;
+    --dk-menu-bg: rgba(232, 241, 255, 0.92);
+    --dk-menu-text: #10233f;
+    --dk-term-bg: #0d1117;
+    --dk-term-text: #c9d1d9;
+    --dk-shadow: 0 14px 40px rgba(10, 30, 70, 0.45);
+
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: 'Segoe UI', 'Noto Sans', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    color: var(--dk-body-text);
+}
+
+:global([data-theme='dark']) .desktop {
+    --dk-accent: #5aa2ff;
+    --dk-accent-soft: rgba(90, 162, 255, 0.3);
+    --dk-glass: rgba(30, 38, 62, 0.62);
+    --dk-glass-focus: rgba(40, 52, 92, 0.82);
+    --dk-glass-edge: rgba(255, 255, 255, 0.2);
+    --dk-title-text: #e8eefc;
+    --dk-title-glow: none;
+    --dk-body-bg: #171c2b;
+    --dk-body-text: #e3e8f4;
+    --dk-body-muted: #98a3bb;
+    --dk-body-line: rgba(255, 255, 255, 0.1);
+    --dk-body-hover: rgba(90, 162, 255, 0.16);
+    --dk-taskbar: linear-gradient(180deg, rgba(34, 42, 70, 0.82), rgba(10, 14, 30, 0.9));
+    --dk-menu-bg: rgba(20, 26, 46, 0.92);
+    --dk-menu-text: #e8eefc;
+    --dk-term-bg: #070a10;
+    --dk-term-text: #d4dcec;
+    --dk-shadow: 0 16px 44px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- papel de parede ---- */
+.wall {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    pointer-events: none;
+}
+
+.wallLight {
+    display: block;
+}
+
+:global([data-theme='dark']) .wallLight {
+    display: none;
+}
+
+:global([data-theme='dark']) .wallDark {
+    display: block;
+}
+
+/* ---- área de trabalho (tudo acima da barra de tarefas) ---- */
+.area {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 46px;
+}
+
+.icons {
+    position: absolute;
+    top: 12px;
+    left: 8px;
+    bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 4px;
+}
+
+.icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 92px;
+    padding: 8px 4px 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 12.5px;
+    cursor: default;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
+.icon:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.iconOn,
+.icon:focus-visible {
+    background: var(--dk-accent-soft);
+    border-color: rgba(255, 255, 255, 0.6);
+    outline: none;
+}
+
+.iconLabel {
+    max-width: 100%;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Prévia do "snap" (borda azul translúcida, como no Aero Snap). */
+.snapPreview {
+    position: absolute;
+    z-index: 2;
+    border-radius: 8px;
+    background: var(--dk-accent-soft);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .icons {
+        flex-direction: row;
+        align-content: flex-start;
+        right: 8px;
+        bottom: auto;
+    }
+
+    .icon {
+        width: 78px;
+    }
+}

@@ -13,10 +13,33 @@ import Footer from "@theme/Footer";
 import LayoutProvider from "@theme/Layout/Provider";
 import ErrorPageContent from "@theme/ErrorPageContent";
 import type { Props } from "@theme/Layout";
+import { useLocation } from "@docusaurus/router";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 import styles from "./styles.module.css";
 
 export default function Layout(props: Props): ReactNode {
-    const { children, noFooter, wrapperClassName, title, description } = props;
+    const { children, wrapperClassName, title, description } = props;
+
+    // A home é um "desktop" em tela cheia: sem a dock lateral nem margens.
+    const { pathname } = useLocation();
+    const homePath = useBaseUrl("/");
+    const isHome = pathname.replace(/\/+$/, "") === homePath.replace(/\/+$/, "");
+
+    if (isHome) {
+        return (
+            <LayoutProvider>
+                <PageMetadata title={title} description={description} />
+                <SkipToContent />
+                <div id={SkipToContentFallbackId} className={styles.fullscreen}>
+                    <ErrorBoundary
+                        fallback={(params) => <ErrorPageContent {...params} />}
+                    >
+                        {children}
+                    </ErrorBoundary>
+                </div>
+            </LayoutProvider>
+        );
+    }
 
     return (
         <LayoutProvider>

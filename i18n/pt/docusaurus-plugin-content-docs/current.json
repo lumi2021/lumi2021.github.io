@@ -1,0 +1,10 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.posts.category.Protocolos de Comunicação": {
+    "message": "Protocolos de Comunicação",
+    "description": "The label for category 'Protocolos de Comunicação' in sidebar 'posts'"
+  }
+}

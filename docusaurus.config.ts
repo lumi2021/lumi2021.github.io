@@ -22,8 +22,12 @@ const config: Config = {
     onBrokenLinks: 'throw',
 
     i18n: {
-        defaultLocale: 'pt',
+        defaultLocale: 'en',
         locales: [ 'en', 'pt' ],
+        localeConfigs: {
+            en: { label: 'English', htmlLang: 'en-US' },
+            pt: { label: 'Português', htmlLang: 'pt-BR' },
+        },
     },
 
     presets: [
@@ -34,7 +38,7 @@ const config: Config = {
                     path: 'posts',
                     routeBasePath: 'posts',
                     sidebarPath: './sidebars.ts',
-                    editUrl: 'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+                    editUrl: 'https://github.com/lumi2021/lumi2021.github.io/tree/main/',
                 },
 
                 blog: {
@@ -44,7 +48,7 @@ const config: Config = {
                         xslt: true,
                     },
 
-                    editUrl: 'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+                    editUrl: 'https://github.com/lumi2021/lumi2021.github.io/tree/main/',
                     onInlineTags: 'warn',
                     onInlineAuthors: 'warn',
                     onUntruncatedBlogPosts: 'warn',

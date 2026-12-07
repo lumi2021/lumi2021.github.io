@@ -6,7 +6,7 @@ import DocRootLayoutMain from "@theme/DocRoot/Layout/Main";
 import type { Props } from "@theme/DocRoot/Layout";
 
 import styles from "./styles.module.css";
-import { Window } from "../../Window";
+import { Window } from "@site/src/components/Window";
 
 export default function DocRootLayout({ children }: Props): ReactNode {
     const sidebar = useDocsSidebar();

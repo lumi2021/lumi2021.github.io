@@ -1,0 +1,210 @@
+/* Moldura de janela: vidro "Aero" com bordas arredondadas, alças de resize invisíveis. */
+.frame {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding: 0 6px 6px;
+    border-radius: 9px 9px 4px 4px;
+    background: var(--dk-glass);
+    border: 1px solid var(--dk-glass-edge);
+    box-shadow: var(--dk-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    transition: opacity 0.12s ease, transform 0.12s ease, left 0.14s ease, top 0.14s ease,
+        width 0.14s ease, height 0.14s ease;
+    animation: pop 0.14s ease-out;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+.focused {
+    background: var(--dk-glass-focus);
+}
+
+/* Durante o arrasto/resize, sem transições de geometria (senão a janela "atrasa"). */
+.busy {
+    transition: none;
+}
+
+.max {
+    padding: 0;
+    border-radius: 0;
+    border-width: 0;
+}
+
+.tiled {
+    border-radius: 6px;
+}
+
+.minimized {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.hidden {
+    display: none;
+}
+
+.titlebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    height: 32px;
+    padding-left: 4px;
+    touch-action: none;
+    cursor: default;
+}
+
+.max .titlebar {
+    padding-left: 8px;
+}
+
+.title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dk-title-text);
+    text-shadow: var(--dk-title-glow);
+}
+
+.controls {
+    display: flex;
+    align-self: flex-start;
+    margin-top: -1px;
+    border-radius: 0 0 6px 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.ctl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 20px;
+    border: 0;
+    border-right: 1px solid rgba(0, 0, 0, 0.2);
+    color: var(--dk-title-text);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 50%, rgba(0, 0, 0, 0.08) 51%, rgba(255, 255, 255, 0.2));
+    font-size: 13px;
+    cursor: default;
+}
+
+.ctl:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(150, 210, 255, 0.5) 50%, rgba(60, 150, 235, 0.45) 51%, rgba(170, 230, 255, 0.6));
+}
+
+.ctlClose {
+    width: 44px;
+    border-right: 0;
+    color: #fff;
+    background: linear-gradient(180deg, #e9a091, #cf4b36 50%, #b3220f 51%, #d9654d);
+}
+
+.ctlClose:hover {
+    background: linear-gradient(180deg, #ffc1b3, #f2664d 50%, #d52f17 51%, #ff8a70);
+}
+
+.ctl:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+}
+
+.body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    border-radius: 2px;
+    background: var(--dk-body-bg);
+    color: var(--dk-body-text);
+    user-select: text;
+    -webkit-user-select: text;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.max .body {
+    border-radius: 0;
+}
+
+/* ---- alças de redimensionamento ---- */
+.h {
+    position: absolute;
+    z-index: 3;
+    touch-action: none;
+}
+
+.hn,
+.hs {
+    left: 10px;
+    right: 10px;
+    height: 7px;
+    cursor: ns-resize;
+}
+
+.hn {
+    top: -3px;
+}
+
+.hs {
+    bottom: -3px;
+}
+
+.he,
+.hw {
+    top: 10px;
+    bottom: 10px;
+    width: 7px;
+    cursor: ew-resize;
+}
+
+.he {
+    right: -3px;
+}
+
+.hw {
+    left: -3px;
+}
+
+.hne,
+.hnw,
+.hse,
+.hsw {
+    width: 14px;
+    height: 14px;
+}
+
+.hne {
+    top: -4px;
+    right: -4px;
+    cursor: nesw-resize;
+}
+
+.hnw {
+    top: -4px;
+    left: -4px;
+    cursor: nwse-resize;
+}
+
+.hse {
+    bottom: -4px;
+    right: -4px;
+    cursor: nwse-resize;
+}
+
+.hsw {
+    bottom: -4px;
+    left: -4px;
+    cursor: nesw-resize;
+}

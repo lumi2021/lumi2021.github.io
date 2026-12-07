@@ -1,0 +1,192 @@
+/* ---- Sobre mim ---- */
+.about {
+    padding: 20px 22px;
+    line-height: 1.6;
+}
+
+.about p {
+    margin: 0 0 12px;
+}
+
+.about a {
+    color: var(--dk-accent);
+}
+
+.aboutHead {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.bigAvatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(160deg, #7cc4ff, #2a62cf);
+    color: #fff;
+    font-size: 30px;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.aboutName {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.aboutSub {
+    margin: 2px 0 0 !important;
+    color: var(--dk-body-muted);
+    font-size: 13px;
+}
+
+/* ---- Projetos (explorador) ---- */
+.explorer {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+}
+
+.tree {
+    flex: 0 0 38%;
+    max-width: 240px;
+    margin: 0;
+    padding: 8px;
+    overflow: auto;
+    list-style: none;
+    border-right: 1px solid var(--dk-body-line);
+    background: rgba(127, 147, 180, 0.08);
+}
+
+.treeItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: default;
+}
+
+.treeItem svg {
+    flex: none;
+    color: #e0a526;
+}
+
+.treeItem span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.treeItem:hover {
+    background: var(--dk-body-hover);
+}
+
+.treeOn,
+.treeOn:hover {
+    background: var(--dk-accent-soft);
+    border-color: var(--dk-accent);
+}
+
+.details {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 18px;
+    line-height: 1.55;
+}
+
+.detailsTitle {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.details p {
+    margin: 0 0 12px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: 2px 10px;
+    border-radius: 11px;
+    background: var(--dk-accent-soft);
+    font-size: 12px;
+}
+
+.openLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border: 1px solid var(--dk-accent);
+    border-radius: 5px;
+    color: var(--dk-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.openLink:hover {
+    background: var(--dk-body-hover);
+    text-decoration: none;
+    color: var(--dk-accent);
+}
+
+/* ---- Terminal ---- */
+.term {
+    min-height: 100%;
+    padding: 10px 12px;
+    background: var(--dk-term-bg);
+    color: var(--dk-term-text);
+    font: 13px/1.5 ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+    cursor: text;
+}
+
+.termLine,
+.termCmd {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.termCmd {
+    color: #7ee787;
+}
+
+.termPrompt {
+    display: flex;
+    align-items: center;
+    color: #7ee787;
+    white-space: nowrap;
+}
+
+.termInput {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--dk-term-text);
+    font: inherit;
+    caret-color: #7ee787;
+}
