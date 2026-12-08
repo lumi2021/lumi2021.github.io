@@ -1,0 +1,137 @@
+.home {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 24px 40px;
+    color: var(--dk-body-text);
+    line-height: 1.6;
+}
+
+.section {
+    scroll-margin-top: calc(var(--ifm-navbar-height) + 12px);
+    margin-bottom: 36px;
+}
+
+.section p {
+    margin: 0 0 12px;
+}
+
+.section a {
+    color: var(--dk-accent);
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(160deg, #7cc4ff, #2a62cf);
+    color: #fff;
+    font-size: 34px;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.name {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.sub {
+    margin: 2px 0 0 !important;
+    color: var(--dk-body-muted);
+}
+
+.h2 {
+    margin: 0 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--dk-body-line);
+    font-size: 1.4rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px;
+    border: 1px solid var(--dk-body-line);
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
+    box-shadow: 0 2px 8px rgba(0, 20, 60, 0.12);
+}
+
+.cardTitle {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+}
+
+.card p {
+    flex: 1;
+    color: var(--dk-body-muted);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--dk-accent-soft);
+    font-size: 0.78rem;
+}
+
+.open {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border: 1px solid var(--dk-accent);
+    border-radius: 5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.open:hover {
+    background: var(--dk-body-hover);
+    text-decoration: none;
+}
+
+.term {
+    height: 320px;
+    overflow: hidden;
+    border: 1px solid var(--dk-body-line);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 20, 60, 0.18);
+}
+
+@media (max-width: 640px) {
+    .home {
+        padding: 20px 14px 32px;
+    }
+}

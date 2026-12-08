@@ -114,3 +114,9 @@
 .layer > * {
     pointer-events: auto;
 }
+
+.titleLogo {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}

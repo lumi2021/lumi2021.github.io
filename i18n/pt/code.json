@@ -6,7 +6,7 @@
     "message": "Este é o meu cantinho na internet: aqui ficam meus projetos, anotações e experimentos."
   },
   "profile.about.2": {
-    "message": "Fique à vontade para abrir as janelas, arrastar, redimensionar ou usar o terminal."
+    "message": "Veja os projetos abaixo, leia os posts e o blog, ou experimente o terminal."
   },
   "profile.project.1.name": {
     "message": "Projeto de exemplo 1"
@@ -30,7 +30,7 @@
     "message": "Início"
   },
   "home.description": {
-    "message": "Um portfólio em forma de desktop: projetos, posts e blog."
+    "message": "Portfólio pessoal: projetos, posts e blog."
   },
   "start.about.hint": {
     "message": "Quem sou eu"
@@ -43,21 +43,6 @@
   },
   "start.blog.hint": {
     "message": "Artigos"
-  },
-  "start.tip.terminal": {
-    "message": "abre um terminal"
-  },
-  "start.tip.workspace": {
-    "message": "troca de área de trabalho"
-  },
-  "start.tip.move": {
-    "message": "move a janela"
-  },
-  "start.tip.tile": {
-    "message": "ajusta a janela"
-  },
-  "start.tip.close": {
-    "message": "fecha a janela"
   },
   "start.aria": {
     "message": "Menu iniciar"
@@ -74,17 +59,8 @@
   "start.toggleTheme": {
     "message": "Alternar tema"
   },
-  "start.closeAll": {
-    "message": "Fechar todas as janelas"
-  },
   "taskbar.start": {
     "message": "Menu iniciar"
-  },
-  "taskbar.workspaces": {
-    "message": "Áreas de trabalho"
-  },
-  "taskbar.workspace": {
-    "message": "Área de trabalho {n}"
   },
   "taskbar.theme.light": {
     "message": "Mudar para o tema claro"
@@ -132,16 +108,13 @@
     "message": "lista os projetos"
   },
   "terminal.help.open": {
-    "message": "abre about, projects, terminal, posts, blog ou github"
+    "message": "vai para about, projects, posts, blog ou github"
   },
   "terminal.help.theme": {
     "message": "troca o tema"
   },
   "terminal.help.clear": {
     "message": "limpa a tela"
-  },
-  "terminal.help.exit": {
-    "message": "fecha o terminal"
   },
   "terminal.intro": {
     "message": "Digite \"help\" para ver os comandos."
@@ -493,5 +466,17 @@
   },
   "taskbar.menu": {
     "message": "Abrir menu de navegação"
+  },
+  "start.home.hint": {
+    "message": "Página inicial"
+  },
+  "start.terminal.hint": {
+    "message": "Experimente alguns comandos"
+  },
+  "taskbar.nav": {
+    "message": "Navegação principal"
+  },
+  "desktop.app.home": {
+    "message": "Início"
   }
 }

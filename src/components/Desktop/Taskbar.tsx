@@ -5,8 +5,8 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { translate } from '@docusaurus/Translate';
 import LocaleSwitch from '@site/src/components/LocaleSwitch';
 import { AppIcon } from './icons';
-import { WORKSPACES } from './state';
-import type { AppId, IconKind, WinState } from './types';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import type { IconKind } from './types';
 import styles from './taskbar.module.css';
 
 function Clock() {
@@ -33,44 +33,26 @@ function Clock() {
     );
 }
 
+export interface NavItem {
+    kind: IconKind;
+    label: string;
+    active: boolean;
+    onClick(): void;
+}
+
 interface Props {
     startOpen: boolean;
     dark: boolean;
     onStart(): void;
     onToggleTheme(): void;
-
-    /** Desktop (home) only: the windows of the current workspace. */
-    wins?: WinState[];
-    titles?: Record<AppId, string>;
-    focusedId?: string | null;
-    onTask?(id: string): void;
-
-    /** Desktop (home) only: the workspace pager is hidden when there is no handler. */
-    workspace?: number;
-    occupied?: number[];
-    onWorkspace?(n: number): void;
-
-    /** Pages only: the page being shown, as a single always-active task. */
-    pageTask?: { kind: IconKind; title: string };
-    /** Extra control right after the start orb (the docs drawer button on pages). */
+    /** Places to go to, shown like taskbar buttons; the current one is highlighted. */
+    items: NavItem[];
+    /** Extra control right after the start orb (the docs drawer button on docs pages). */
     leading?: ReactNode;
 }
 
-export function Taskbar({
-    startOpen,
-    dark,
-    onStart,
-    onToggleTheme,
-    wins = [],
-    titles,
-    focusedId = null,
-    onTask,
-    workspace = 1,
-    occupied = [],
-    onWorkspace,
-    pageTask,
-    leading,
-}: Props) {
+export function Taskbar({ startOpen, dark, onStart, onToggleTheme, items, leading }: Props) {
+    const logo = useBaseUrl('/img/logo.svg');
     return (
         <div className={styles.bar}>
             <button
@@ -80,59 +62,26 @@ export function Taskbar({
                 aria-expanded={startOpen}
                 onClick={onStart}
             >
-                L
+                <img src={logo} alt="" draggable={false} />
             </button>
 
             {leading}
 
-            {onWorkspace && (
-                <div
-                    className={styles.pager}
-                    role="group"
-                    aria-label={translate({ id: 'taskbar.workspaces', message: 'Workspaces' })}
-                >
-                    {Array.from({ length: WORKSPACES }, (_, i) => i + 1).map((n) => (
-                        <button
-                            key={n}
-                            type="button"
-                            className={clsx(styles.ws, n === workspace && styles.wsOn)}
-                            aria-label={translate({ id: 'taskbar.workspace', message: 'Workspace {n}' }, { n })}
-                            aria-pressed={n === workspace}
-                            onClick={() => onWorkspace(n)}
-                        >
-                            {n}
-                            {occupied.includes(n) && <span className={styles.wsDot} />}
-                        </button>
-                    ))}
-                </div>
-            )}
-
-            <div className={styles.tasks}>
-                {titles &&
-                    wins.map((w) => (
-                        <button
-                            key={w.id}
-                            type="button"
-                            className={clsx(
-                                styles.task,
-                                w.id === focusedId && !w.minimized && styles.taskOn,
-                                w.minimized && styles.taskMin,
-                            )}
-                            title={titles[w.app]}
-                            onClick={() => onTask?.(w.id)}
-                        >
-                            <AppIcon kind={w.app} size={20} />
-                            <span>{titles[w.app]}</span>
-                        </button>
-                    ))}
-
-                {pageTask && (
-                    <div className={clsx(styles.task, styles.taskOn)} title={pageTask.title} aria-current="page">
-                        <AppIcon kind={pageTask.kind} size={20} />
-                        <span>{pageTask.title}</span>
-                    </div>
-                )}
-            </div>
+            <nav className={styles.tasks} aria-label={translate({ id: 'taskbar.nav', message: 'Main navigation' })}>
+                {items.map((it) => (
+                    <button
+                        key={it.kind}
+                        type="button"
+                        className={clsx(styles.task, it.active && styles.taskOn)}
+                        title={it.label}
+                        aria-current={it.active ? 'page' : undefined}
+                        onClick={it.onClick}
+                    >
+                        <AppIcon kind={it.kind} size={20} />
+                        <span>{it.label}</span>
+                    </button>
+                ))}
+            </nav>
 
             <div className={styles.tray}>
                 <button

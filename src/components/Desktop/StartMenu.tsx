@@ -3,7 +3,7 @@ import { translate } from '@docusaurus/Translate';
 import { AppIcon } from './icons';
 import { TITLES } from './labels';
 import { profile } from '@site/src/data/profile';
-import type { AppId, DesktopActions, IconKind, LinkId } from './types';
+import type { IconKind, SiteActions } from './types';
 import styles from './startmenu.module.css';
 
 interface Entry {
@@ -13,13 +13,10 @@ interface Entry {
 }
 
 const PROGRAMS: Entry[] = [
+    { kind: 'home', label: TITLES.home, hint: translate({ id: 'start.home.hint', message: 'Start page' }) },
     { kind: 'about', label: TITLES.about, hint: translate({ id: 'start.about.hint', message: 'Who I am' }) },
-    {
-        kind: 'projects',
-        label: TITLES.projects,
-        hint: translate({ id: 'start.projects.hint', message: 'File explorer' }),
-    },
-    { kind: 'terminal', label: TITLES.terminal, hint: 'Alt + Enter' },
+    { kind: 'projects', label: TITLES.projects, hint: translate({ id: 'start.projects.hint', message: 'What I build' }) },
+    { kind: 'terminal', label: TITLES.terminal, hint: translate({ id: 'start.terminal.hint', message: 'Try a few commands' }) },
 ];
 
 const PLACES: Entry[] = [
@@ -28,25 +25,12 @@ const PLACES: Entry[] = [
     { kind: 'github', label: 'GitHub', hint: `@${profile.handle}` },
 ];
 
-const TIPS: [string, string][] = [
-    ['Alt + Enter', translate({ id: 'start.tip.terminal', message: 'opens a terminal' })],
-    ['Alt + 1…3', translate({ id: 'start.tip.workspace', message: 'switches workspace' })],
-    ['Alt + Shift + 1…3', translate({ id: 'start.tip.move', message: 'moves the window' })],
-    ['Alt + ← → ↑', translate({ id: 'start.tip.tile', message: 'tiles the window' })],
-    ['Alt + Q', translate({ id: 'start.tip.close', message: 'closes the window' })],
-];
-
-const isApp = (k: IconKind): k is AppId =>
-    k === 'about' || k === 'projects' || k === 'terminal';
-
 interface Props {
-    actions: DesktopActions;
+    actions: SiteActions;
     onClose(): void;
-    /** The home desktop has windows to close; page windows do not. */
-    canCloseAll?: boolean;
 }
 
-export function StartMenu({ actions, onClose, canCloseAll = true }: Props) {
+export function StartMenu({ actions, onClose }: Props) {
     const [query, setQuery] = useState('');
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -55,8 +39,7 @@ export function StartMenu({ actions, onClose, canCloseAll = true }: Props) {
     }, []);
 
     const run = (kind: IconKind) => {
-        if (isApp(kind)) actions.openApp(kind);
-        else actions.go(kind as LinkId);
+        actions.go(kind);
         onClose();
     };
 
@@ -128,16 +111,6 @@ export function StartMenu({ actions, onClose, canCloseAll = true }: Props) {
                         </div>
                     </div>
 
-                    <dl className={styles.tips}>
-                        {TIPS.map(([keys, text]) => (
-                            <div key={keys} className={styles.tip}>
-                                <dt>
-                                    <kbd>{keys}</kbd>
-                                </dt>
-                                <dd>{text}</dd>
-                            </div>
-                        ))}
-                    </dl>
 
                     <div className={styles.foot}>
                         <button
@@ -150,18 +123,6 @@ export function StartMenu({ actions, onClose, canCloseAll = true }: Props) {
                         >
                             {translate({ id: 'start.toggleTheme', message: 'Toggle theme' })}
                         </button>
-                        {canCloseAll && (
-                            <button
-                                type="button"
-                                className={styles.footBtn}
-                                onClick={() => {
-                                    actions.closeAll();
-                                    onClose();
-                                }}
-                            >
-                                {translate({ id: 'start.closeAll', message: 'Close all windows' })}
-                            </button>
-                        )}
                     </div>
                 </div>
             </div>

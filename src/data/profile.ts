@@ -23,7 +23,7 @@ export const profile = {
         }),
         translate({
             id: 'profile.about.2',
-            message: 'Feel free to open the windows, drag them, resize them or use the terminal.',
+            message: 'Browse the projects below, read the posts and the blog, or try the terminal.',
         }),
     ],
 };

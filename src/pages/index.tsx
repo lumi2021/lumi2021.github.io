@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react';
 import Layout from '@theme/Layout';
 import { translate } from '@docusaurus/Translate';
-import Desktop from '@site/src/components/Desktop';
+import Home from '@site/src/components/Home';
 
-export default function Home(): ReactNode {
+export default function HomePage(): ReactNode {
     return (
         <Layout
             title={translate({ id: 'home.title', message: 'Home' })}
             description={translate({
                 id: 'home.description',
-                message: 'A desktop-style portfolio: projects, posts and blog.',
+                message: 'Personal portfolio: projects, posts and blog.',
             })}
         >
-            <Desktop />
+            <Home />
         </Layout>
     );
 }

@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import {
     FaBook,
     FaFolderOpen,
+    FaHome,
     FaGithub,
     FaNewspaper,
     FaTerminal,
@@ -11,6 +12,7 @@ import type { IconKind } from './types';
 import styles from './icons.module.css';
 
 const GLYPHS: Record<IconKind, ReactNode> = {
+    home: <FaHome />,
     about: <FaUserCircle />,
     projects: <FaFolderOpen />,
     terminal: <FaTerminal />,
@@ -20,6 +22,7 @@ const GLYPHS: Record<IconKind, ReactNode> = {
 };
 
 const TINTS: Record<IconKind, [string, string]> = {
+    home: ['#9ad0ff', '#2a62cf'],
     about: ['#6db3ff', '#1f5fd0'],
     projects: ['#ffd36b', '#e08a00'],
     terminal: ['#5a6475', '#10151f'],

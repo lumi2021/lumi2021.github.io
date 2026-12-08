@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { translate } from '@docusaurus/Translate';
 import { profile, projects } from '@site/src/data/profile';
-import type { AppId, AppProps, LinkId } from '../types';
+import type { AppProps, NavTarget } from '../types';
 import styles from './apps.module.css';
 
 interface Line {
@@ -11,8 +11,7 @@ interface Line {
 }
 
 const PROMPT = `${profile.handle}@portfolio:~$`;
-const APPS: AppId[] = ['about', 'projects', 'terminal'];
-const LINKS: LinkId[] = ['posts', 'blog', 'github'];
+const TARGETS: NavTarget[] = ['about', 'projects', 'posts', 'blog', 'github'];
 
 const helpRow = (cmd: string, desc: string) => `  ${cmd.padEnd(20)}${desc}`;
 
@@ -25,15 +24,14 @@ const HELP = [
         'open <name>',
         translate({
             id: 'terminal.help.open',
-            message: 'opens about, projects, terminal, posts, blog or github',
+            message: 'goes to about, projects, posts, blog or github',
         }),
     ),
     helpRow('theme <light|dark>', translate({ id: 'terminal.help.theme', message: 'switches the theme' })),
     helpRow('clear', translate({ id: 'terminal.help.clear', message: 'clears the screen' })),
-    helpRow('exit', translate({ id: 'terminal.help.exit', message: 'closes the terminal' })),
 ];
 
-export function Terminal({ actions, onExit }: AppProps) {
+export function Terminal({ actions }: AppProps) {
     const idRef = useRef(0);
     const make = (text: string, cmd = false): Line => ({ id: idRef.current++, text, cmd });
 
@@ -46,10 +44,6 @@ export function Terminal({ actions, onExit }: AppProps) {
     const cursor = useRef(0);
     const inputRef = useRef<HTMLInputElement>(null);
     const endRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        inputRef.current?.focus();
-    }, []);
 
     useEffect(() => {
         const el = endRef.current;
@@ -71,17 +65,10 @@ export function Terminal({ actions, onExit }: AppProps) {
                 return projects.map((p) => `${p.name}/  — ${p.description}`);
             case 'clear':
                 return 'clear';
-            case 'exit':
-                onExit();
-                return [];
             case 'open': {
                 const opening = translate({ id: 'terminal.opening', message: 'opening {name}…' }, { name: arg });
-                if ((APPS as string[]).includes(arg)) {
-                    actions.openApp(arg as AppId);
-                    return [opening];
-                }
-                if ((LINKS as string[]).includes(arg)) {
-                    actions.go(arg as LinkId);
+                if ((TARGETS as string[]).includes(arg)) {
+                    actions.go(arg as NavTarget);
                     return [opening];
                 }
                 return [

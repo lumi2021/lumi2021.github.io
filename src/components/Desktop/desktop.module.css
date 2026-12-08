@@ -84,6 +84,23 @@
     display: block;
 }
 
+/* Photo wallpaper over the SVG scenes; the dark theme dims it. */
+.photo {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+:global([data-theme='dark']) .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 10, 28, 0.55);
+}
+
 /* ---- área de trabalho (tudo acima da barra de tarefas) ---- */
 .area {
     position: absolute;

@@ -3,12 +3,6 @@ body {
     height: 100%;
 }
 
-.fullscreen {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-}
-
 /* Docusaurus-specific utility class */
 :global(.docusaurus-mt-lg) {
     margin-top: 3rem;

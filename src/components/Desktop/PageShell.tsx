@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { FaBars } from 'react-icons/fa';
 import {
@@ -7,25 +7,23 @@ import {
     VscChromeMinimize,
     VscChromeRestore,
 } from 'react-icons/vsc';
-import { useHistory, useLocation } from '@docusaurus/router';
+import { useLocation } from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import { useColorMode } from '@docusaurus/theme-common';
 import { useNavbarMobileSidebar } from '@docusaurus/theme-common/internal';
 import { translate } from '@docusaurus/Translate';
+import { TITLES } from './labels';
+import { useSiteActions } from './useSiteActions';
 import Navbar from '@theme/Navbar';
-import { AppIcon } from './icons';
 import { WINDOW_LABELS } from './labels';
 import { StartMenu } from './StartMenu';
 import { Taskbar } from './Taskbar';
 import { Wallpaper } from './Wallpaper';
-import type { DesktopActions, IconKind } from './types';
+import type { NavTarget } from './types';
 import desktop from './desktop.module.css';
 import win from './window.module.css';
 import taskbar from './taskbar.module.css';
 import styles from './pageshell.module.css';
-
-const GITHUB_URL = 'https://github.com/lumi2021';
 
 interface Props {
     /** Fallback window title for routes that are neither /posts nor /blog. */
@@ -50,41 +48,28 @@ function useSection(): string {
 }
 
 export default function PageShell({ title, bodyId, bodyClassName, children }: Props) {
-    const history = useHistory();
-    const homeUrl = useBaseUrl('/');
-    const postsUrl = useBaseUrl('/posts');
-    const blogUrl = useBaseUrl('/blog');
-    const { colorMode, setColorMode } = useColorMode();
-    const dark = colorMode === 'dark';
+    const logo = useBaseUrl('/img/logo.svg');
+    const actions = useSiteActions();
+    const { dark } = actions;
     const drawer = useNavbarMobileSidebar();
     const section = useSection();
 
     const [startOpen, setStartOpen] = useState(false);
     const [maxed, setMaxed] = useState(false);
 
-    const page: { kind: IconKind; title: string } =
-        section === 'posts'
-            ? { kind: 'posts', title: 'Posts' }
-            : section === 'blog'
-              ? { kind: 'blog', title: 'Blog' }
-              : { kind: 'posts', title: title ?? translate({ id: 'shell.page', message: 'Page' }) };
+    const current: NavTarget = section === 'posts' ? 'posts' : section === 'blog' ? 'blog' : 'home';
+    const isHome = section === '';
+    const windowTitle =
+        section === 'posts' ? 'Posts' : section === 'blog' ? 'Blog' : isHome ? TITLES.home : (title ?? translate({ id: 'shell.page', message: 'Page' }));
 
-    const actions = useMemo<DesktopActions>(
-        () => ({
-            // Apps live on the home desktop: go there and let it open the app.
-            openApp: (app) => history.push(`${homeUrl}?open=${app}`),
-            go: (link) => {
-                if (link === 'github') window.open(GITHUB_URL, '_blank', 'noopener,noreferrer');
-                else history.push(link === 'posts' ? postsUrl : blogUrl);
-            },
-            toggleTheme: () => setColorMode(dark ? 'light' : 'dark'),
-            setTheme: (mode) => setColorMode(mode),
-            closeAll: () => history.push(homeUrl),
-        }),
-        [history, homeUrl, postsUrl, blogUrl, setColorMode, dark],
-    );
+    const items = (['home', 'posts', 'blog', 'github'] as NavTarget[]).map((kind) => ({
+        kind,
+        label: TITLES[kind],
+        active: kind === current && (kind !== 'home' || isHome),
+        onClick: () => actions.go(kind),
+    }));
 
-    const goHome = () => history.push(homeUrl);
+    const goHome = () => actions.go('home');
 
     return (
         <div className={clsx(desktop.theme, styles.shell)}>
@@ -93,15 +78,15 @@ export default function PageShell({ title, bodyId, bodyClassName, children }: Pr
             </div>
 
             <div className={clsx(styles.page, maxed && styles.pageMax)}>
-                <div className={clsx(win.frame, win.focused, styles.frame)} role="region" aria-label={page.title}>
+                <div className={clsx(win.frame, win.focused, styles.frame)} role="region" aria-label={windowTitle}>
                     <div
                         className={clsx(win.titlebar, desktop.chrome, styles.titlebar)}
                         onDoubleClick={(e) => {
                             if (!(e.target as HTMLElement).closest('button')) setMaxed((v) => !v);
                         }}
                     >
-                        <AppIcon kind={page.kind} size={18} />
-                        <span className={win.title}>{page.title}</span>
+                        <img className={styles.titleLogo} src={logo} alt="" draggable={false} />
+                        <span className={win.title}>{windowTitle}</span>
                         <div className={win.controls}>
                             <button type="button" className={win.ctl} aria-label={WINDOW_LABELS.minimize} onClick={goHome}>
                                 <VscChromeMinimize />
@@ -135,14 +120,14 @@ export default function PageShell({ title, bodyId, bodyClassName, children }: Pr
             <Navbar />
 
             <div className={clsx(styles.layer, desktop.chrome)}>
-                {startOpen && <StartMenu actions={actions} canCloseAll={false} onClose={() => setStartOpen(false)} />}
+                {startOpen && <StartMenu actions={actions} onClose={() => setStartOpen(false)} />}
 
                 <Taskbar
                     startOpen={startOpen}
                     dark={dark}
                     onStart={() => setStartOpen((v) => !v)}
                     onToggleTheme={actions.toggleTheme}
-                    pageTask={page}
+                    items={items}
                     leading={
                         !drawer.disabled && (
                             <button

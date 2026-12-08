@@ -1,5 +1,9 @@
 import clsx from 'clsx';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './desktop.module.css';
+
+/** Wallpaper photo. If the file is missing, the SVG scenes below show through. */
+const WALLPAPER = '/img/home/wpprs/bliss.jpg';
 
 /** Estrelas determinísticas: o HTML do servidor precisa ser idêntico ao do cliente. */
 function makeStars(count: number) {
@@ -19,8 +23,9 @@ function makeStars(count: number) {
 
 const STARS = makeStars(80);
 
-/** Tema claro: colinas e céu (inspirado em "Bliss"). Tema escuro: noite com aurora. */
+/** Foto de fundo (bliss.jpg) sobre uma cena SVG de reserva: colinas (claro) ou noite com aurora (escuro). */
 export function Wallpaper() {
+    const photo = useBaseUrl(WALLPAPER);
     return (
         <>
             <svg
@@ -142,6 +147,7 @@ export function Wallpaper() {
                     strokeWidth="2"
                 />
             </svg>
+            <div className={styles.photo} style={{ backgroundImage: `url(${photo})` }} aria-hidden="true" />
         </>
     );
 }
