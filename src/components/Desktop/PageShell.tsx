@@ -77,44 +77,51 @@ export default function PageShell({ title, bodyId, bodyClassName, children }: Pr
                 <Wallpaper />
             </div>
 
-            <div className={clsx(styles.page, maxed && styles.pageMax)}>
-                <div className={clsx(win.frame, win.focused, styles.frame)} role="region" aria-label={windowTitle}>
-                    <div
-                        className={clsx(win.titlebar, desktop.chrome, styles.titlebar)}
-                        onDoubleClick={(e) => {
-                            if (!(e.target as HTMLElement).closest('button')) setMaxed((v) => !v);
-                        }}
-                    >
-                        <img className={styles.titleLogo} src={logo} alt="" draggable={false} />
-                        <span className={win.title}>{windowTitle}</span>
-                        <div className={win.controls}>
-                            <button type="button" className={win.ctl} aria-label={WINDOW_LABELS.minimize} onClick={goHome}>
-                                <VscChromeMinimize />
-                            </button>
-                            <button
-                                type="button"
-                                className={clsx(win.ctl, styles.maxBtn)}
-                                aria-label={maxed ? WINDOW_LABELS.restore : WINDOW_LABELS.maximize}
-                                onClick={() => setMaxed((v) => !v)}
-                            >
-                                {maxed ? <VscChromeRestore /> : <VscChromeMaximize />}
-                            </button>
-                            <button
-                                type="button"
-                                className={clsx(win.ctl, win.ctlClose)}
-                                aria-label={WINDOW_LABELS.close}
-                                onClick={goHome}
-                            >
-                                <VscChromeClose />
-                            </button>
+            {isHome ? (
+                // The home has no big window: just the wallpaper with separate windows on top.
+                <main id={bodyId} className={clsx(styles.home, bodyClassName)}>
+                    {children}
+                </main>
+            ) : (
+                <div className={clsx(styles.page, maxed && styles.pageMax)}>
+                    <div className={clsx(win.frame, win.focused, styles.frame)} role="region" aria-label={windowTitle}>
+                        <div
+                            className={clsx(win.titlebar, desktop.chrome, styles.titlebar)}
+                            onDoubleClick={(e) => {
+                                if (!(e.target as HTMLElement).closest('button')) setMaxed((v) => !v);
+                            }}
+                        >
+                            <img className={styles.titleLogo} src={logo} alt="" draggable={false} />
+                            <span className={win.title}>{windowTitle}</span>
+                            <div className={win.controls}>
+                                <button type="button" className={win.ctl} aria-label={WINDOW_LABELS.minimize} onClick={goHome}>
+                                    <VscChromeMinimize />
+                                </button>
+                                <button
+                                    type="button"
+                                    className={clsx(win.ctl, styles.maxBtn)}
+                                    aria-label={maxed ? WINDOW_LABELS.restore : WINDOW_LABELS.maximize}
+                                    onClick={() => setMaxed((v) => !v)}
+                                >
+                                    {maxed ? <VscChromeRestore /> : <VscChromeMaximize />}
+                                </button>
+                                <button
+                                    type="button"
+                                    className={clsx(win.ctl, win.ctlClose)}
+                                    aria-label={WINDOW_LABELS.close}
+                                    onClick={goHome}
+                                >
+                                    <VscChromeClose />
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id={bodyId} className={clsx(win.body, styles.body, bodyClassName)}>
+                            {children}
                         </div>
                     </div>
-
-                    <div id={bodyId} className={clsx(win.body, styles.body, bodyClassName)}>
-                        {children}
-                    </div>
                 </div>
-            </div>
+            )}
 
             {/* Only renders the docs drawer (and its backdrop); the dock is gone. */}
             <Navbar />

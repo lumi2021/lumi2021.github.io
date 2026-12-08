@@ -1,21 +1,87 @@
+/* Layout of the home: bare wallpaper, then separate glass windows. */
 .home {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 28px 24px 40px;
+    --gap: 22px;
     color: var(--dk-body-text);
+}
+
+/* First screen: nothing but the wallpaper (minus the 46px taskbar). */
+.hero {
+    position: relative;
+    height: calc(100vh - 46px);
+    min-height: 320px;
+}
+
+.cue {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+}
+
+.cue:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.windows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap);
+    padding: 0 var(--gap) calc(46px + var(--gap));
+}
+
+/* window.module.css makes frames absolute and animated; here they flow in the page. */
+.win {
+    position: relative;
+    animation: none;
+    transition: none;
+    scroll-margin-top: var(--gap);
+}
+
+.bar {
+    padding-left: 8px;
+    border-radius: 8px 8px 0 0;
+    background-color: var(--dk-titlebar-solid);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+}
+
+.barLogo {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.winBody {
+    overflow: visible;
+}
+
+.wide {
+    width: min(760px, 100%);
+}
+
+.about {
+    padding: 22px 24px 8px;
     line-height: 1.6;
 }
 
-.section {
-    scroll-margin-top: calc(var(--ifm-navbar-height) + 12px);
-    margin-bottom: 36px;
-}
-
-.section p {
+.about p {
     margin: 0 0 12px;
 }
 
-.section a {
+.about a,
+.cardBody a:not(.open) {
     color: var(--dk-accent);
 }
 
@@ -53,39 +119,35 @@
     color: var(--dk-body-muted);
 }
 
-.h2 {
-    margin: 0 0 14px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--dk-body-line);
-    font-size: 1.4rem;
-}
-
+/* Projects: one small window per project, in a grid. */
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 14px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--gap);
+    width: min(920px, 100%);
+    scroll-margin-top: var(--gap);
 }
 
 .card {
     display: flex;
     flex-direction: column;
-    padding: 14px 16px;
-    border: 1px solid var(--dk-body-line);
-    border-radius: 8px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
-    box-shadow: 0 2px 8px rgba(0, 20, 60, 0.12);
 }
 
-.cardTitle {
-    margin: 0 0 6px;
-    font-size: 1.05rem;
-}
-
-.card p {
+.card .winBody {
     flex: 1;
+}
+
+.cardBody {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 14px 16px 16px;
+    line-height: 1.55;
+}
+
+.cardBody p {
+    flex: 1;
+    margin: 0 0 10px;
     color: var(--dk-body-muted);
 }
 
@@ -113,6 +175,7 @@
     padding: 5px 14px;
     border: 1px solid var(--dk-accent);
     border-radius: 5px;
+    color: var(--dk-accent);
     font-weight: 600;
     text-decoration: none;
 }
@@ -123,15 +186,16 @@
 }
 
 .term {
-    height: 320px;
+    height: 340px;
     overflow: hidden;
-    border: 1px solid var(--dk-body-line);
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 20, 60, 0.18);
 }
 
 @media (max-width: 640px) {
     .home {
-        padding: 20px 14px 32px;
+        --gap: 12px;
+    }
+
+    .about {
+        padding: 16px 14px 4px;
     }
 }

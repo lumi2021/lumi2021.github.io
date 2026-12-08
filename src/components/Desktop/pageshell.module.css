@@ -120,3 +120,11 @@
     height: 18px;
     object-fit: contain;
 }
+
+/* Home: bare wallpaper first, windows below. The document scrolls over the fixed wallpaper. */
+.home {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    --ifm-navbar-height: 0px;
+}
