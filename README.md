@@ -44,7 +44,9 @@ If you are using GitHub Pages for hosting, this command is a convenient way to b
 
 ## Importing PDFs
 
-Convert a PDF with a text layer into an MDX post:
+**Automatic:** drop a `.pdf` anywhere under `posts/`. On `npm start` / `npm run build`, `docusaurus.config.ts` converts it to a sibling `.mdx` (skipped when the `.mdx` is newer than the PDF, so hand edits are kept; delete the `.mdx` to regenerate). New PDFs added while `npm start` is running need a restart.
+
+**Manual:** convert a PDF with a text layer into an MDX post:
 
 ```bash
 npm run pdf2mdx -- path/to/file.pdf posts --position 3

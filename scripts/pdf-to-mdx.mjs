@@ -13,20 +13,6 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 
-// ---------------------------------------------------------------- CLI
-const args = process.argv.slice(2);
-const opt = (name) => {
-  const i = args.indexOf(`--${name}`);
-  return i < 0 ? undefined : args.splice(i, 2)[1];
-};
-const position = opt('position');
-const slug = opt('slug');
-const [input, outDir = 'posts'] = args;
-if (!input) {
-  console.error('usage: pdf2mdx <file.pdf> [outDir] [--position N] [--slug /x]');
-  process.exit(1);
-}
-
 // ----------------------------------------------------- font classification
 const isBold = (n) => /bold|black|heavy|semibold|demi/i.test(n);
 const isItalic = (n) => /italic|oblique|-it\b|slanted/i.test(n);
@@ -239,15 +225,15 @@ function build(pages) {
   return out;
 }
 
-// -------------------------------------------------------------- main
+// ----------------------------------------------------------- convert
+export async function convertPdf(input, outDir = 'posts', { position, slug, quiet } = {}) {
 const data = new Uint8Array(readFileSync(input));
 const doc = await pdfjs.getDocument({ data, useSystemFonts: true, verbosity: 0 }).promise;
 const { pages, meta } = await extractLines(doc);
 stripChrome(pages);
 const blocks = build(pages);
 if (!blocks) {
-  console.error('No text layer found (scanned PDF?). OCR it first, e.g. with ocrmypdf.');
-  process.exit(2);
+  throw new Error(`${input}: no text layer found (scanned PDF?). OCR it first, e.g. with ocrmypdf.`);
 }
 
 let title = meta?.info?.Title?.trim();
@@ -272,5 +258,51 @@ const name = basename(input, extname(input)).replace(/[^\w.-]+/g, '-').toLowerCa
 mkdirSync(outDir, { recursive: true });
 const dest = join(outDir, `${name}.mdx`);
 writeFileSync(dest, fm.join('\n') + '# ' + title + '\n\n' + blocks.join('\n\n') + '\n');
-console.log(`wrote ${dest} (${doc.numPages} pages, ${blocks.length} blocks)`);
-console.warn('note: images and vector figures are not extracted.');
+  if (!quiet) console.log(`wrote ${dest} (${doc.numPages} pages, ${blocks.length} blocks)`);
+  return dest;
+}
+
+/** Convert every `*.pdf` under `dir` to a sibling `.mdx`, unless that .mdx is newer than the PDF. */
+export async function convertAll(dir) {
+  const { readdirSync, statSync, existsSync } = await import('node:fs');
+  const { dirname } = await import('node:path');
+  const walk = (d) =>
+    readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(join(d, e.name)) : e.name.toLowerCase().endsWith('.pdf') ? [join(d, e.name)] : [],
+    );
+  if (!existsSync(dir)) return [];
+  const done = [];
+  for (const pdf of walk(dir)) {
+    const mdx = join(dirname(pdf), basename(pdf, extname(pdf)).replace(/[^\w.-]+/g, '-').toLowerCase() + '.mdx');
+    if (existsSync(mdx) && statSync(mdx).mtimeMs >= statSync(pdf).mtimeMs) continue;
+    done.push(await convertPdf(pdf, dirname(pdf), { quiet: true }));
+  }
+  return done;
+}
+
+import { fileURLToPath } from 'node:url';
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const opt = (name) => {
+    const i = args.indexOf(`--${name}`);
+    return i < 0 ? undefined : args.splice(i, 2)[1];
+  };
+  const position = opt('position');
+  const slug = opt('slug');
+  if (args[0] === '--all') {
+    for (const f of await convertAll(args[1] ?? 'posts')) console.log(`[pdf2mdx] ${f}`);
+    process.exit(0);
+  }
+  const [input, outDir = 'posts'] = args;
+  if (!input) {
+    console.error('usage: pdf2mdx <file.pdf> [outDir] [--position N] [--slug /x] | --all <dir>');
+    process.exit(1);
+  }
+  try {
+    await convertPdf(input, outDir, { position, slug });
+    console.warn('note: images and vector figures are not extracted.');
+  } catch (e) {
+    console.error(e.message);
+    process.exit(2);
+  }
+}

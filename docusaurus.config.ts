@@ -2,6 +2,9 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
+import {execFileSync} from 'node:child_process';
+import path from 'node:path';
+
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
@@ -122,4 +125,10 @@ const config: Config = {
     } satisfies Preset.ThemeConfig,
 };
 
-export default config;
+// Every PDF under posts/ becomes a sibling .mdx (re-generated when the PDF is
+// newer). Delete the .mdx to force a rebuild; edit it and it will be kept.
+export default async function createConfig(): Promise<Config> {
+    // Run as a child process: the script is native ESM, the config is transpiled to CJS.
+    execFileSync(process.execPath, [path.join(__dirname, 'scripts/pdf-to-mdx.mjs'), '--all', 'posts'], {stdio: 'inherit'});
+    return config;
+}
