@@ -41,3 +41,13 @@ GIT_USER=<Your GitHub username> npm run deploy
 ```
 
 If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+
+## Importing PDFs
+
+Convert a PDF with a text layer into an MDX post:
+
+```bash
+npm run pdf2mdx -- path/to/file.pdf posts --position 3
+```
+
+Headings, paragraphs, lists, code blocks and bold/italic are inferred from font size, weight and layout. Running headers/footers and page numbers are dropped. Images, vector figures, tables, equations and multi-column layouts are not extracted, so review the generated `.mdx` before publishing. Scanned PDFs need OCR first (e.g. `ocrmypdf`).
