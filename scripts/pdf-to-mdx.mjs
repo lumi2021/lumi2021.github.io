@@ -11,7 +11,6 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
-import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 // ----------------------------------------------------- font classification
 const isBold = (n) => /bold|black|heavy|semibold|demi/i.test(n);
@@ -227,7 +226,9 @@ function build(pages) {
 
 // ----------------------------------------------------------- convert
 export async function convertPdf(input, outDir = 'posts', { position, slug, quiet } = {}) {
-const data = new Uint8Array(readFileSync(input));
+  // Loaded lazily so projects without PDFs never need pdfjs-dist.
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const data = new Uint8Array(readFileSync(input));
 const doc = await pdfjs.getDocument({ data, useSystemFonts: true, verbosity: 0 }).promise;
 const { pages, meta } = await extractLines(doc);
 stripChrome(pages);

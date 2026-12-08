@@ -129,6 +129,13 @@ const config: Config = {
 // newer). Delete the .mdx to force a rebuild; edit it and it will be kept.
 export default async function createConfig(): Promise<Config> {
     // Run as a child process: the script is native ESM, the config is transpiled to CJS.
-    execFileSync(process.execPath, [path.join(__dirname, 'scripts/pdf-to-mdx.mjs'), '--all', 'posts'], {stdio: 'inherit'});
+    // A failed conversion must never break the site build, so it only warns.
+    try {
+        execFileSync(process.execPath, [path.join(__dirname, 'scripts/pdf-to-mdx.mjs'), '--all', 'posts'], {
+            stdio: ['ignore', 'inherit', 'pipe'],
+        });
+    } catch (e) {
+        console.warn(`[pdf2mdx] skipped: ${(String((e as {stderr?: Buffer}).stderr ?? e).match(/^.*Error.*$/m)?.[0] ?? 'unknown error').trim() + ' (run `npm install`?)'}`);
+    }
     return config;
 }
