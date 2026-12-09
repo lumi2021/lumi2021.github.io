@@ -88,6 +88,8 @@ export function GlassBackdrop({
             if (visible) queue();
         });
         io.observe(el);
+        const ro = new ResizeObserver(queue);
+        ro.observe(el);
         window.addEventListener('scroll', queue, { passive: true });
         window.addEventListener('resize', queue);
         // Entry animations (transforms) move the box after mount; re-align once they are done.
@@ -97,6 +99,7 @@ export function GlassBackdrop({
             window.clearTimeout(settle);
             alive = false;
             io.disconnect();
+            ro.disconnect();
             window.removeEventListener('scroll', queue);
             window.removeEventListener('resize', queue);
             if (raf) cancelAnimationFrame(raf);

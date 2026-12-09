@@ -107,7 +107,7 @@
   --ifm-global-border-color: #334155;
 }
 
-/* The taskbar is 46px tall: keep the back-to-top button above it. */
-.theme-back-to-top-button {
-  bottom: calc(46px + 1rem);
+/* The sticky table of contents must fit in the scrolling window body, not the viewport. */
+.theme-doc-toc-desktop {
+  max-height: calc(100vh - var(--shell-chrome) - 2rem);
 }

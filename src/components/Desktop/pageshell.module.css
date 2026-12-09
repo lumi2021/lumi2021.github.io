@@ -1,7 +1,8 @@
 /*
- * Shell for every page except the home (docs, blog, 404): the same desktop, with the page
- * shown inside one large glass window. The document scrolls (not the window body), so
- * Docusaurus features that listen to window scroll keep working: sticky sidebar, TOC highlight.
+ * Shell for every page except the home (docs, blog, 404): the same desktop, with the page shown
+ * inside one real window. The window fills the screen above the taskbar and its body scrolls
+ * (not the document), so the title bar and the window edges are real and nothing shows behind them.
+ * PageShell.tsx forwards the body's scroll events to the document for Docusaurus' listeners.
  */
 .shell {
     position: relative;
@@ -17,15 +18,17 @@
 
 .page {
     --page-gap: 6px;
-    /* Docusaurus offsets sticky elements and anchors by this: gap + title bar height. */
-    --ifm-navbar-height: calc(var(--page-gap) + 32px);
+    /* Height used by everything around the page body: taskbar, gaps, title bar, frame padding and border. */
+    --shell-chrome: calc(46px + 2 * var(--page-gap) + 32px + 9px);
+    /* The body is the scroller, so sticky things stick to its own top edge. */
+    --ifm-navbar-height: 0px;
 
-    position: relative;
+    position: fixed;
+    inset: 0 0 46px 0;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    padding: var(--page-gap) var(--page-gap) calc(46px + var(--page-gap));
+    padding: var(--page-gap);
 }
 
 .page.pageMax {
@@ -41,10 +44,13 @@
 /* window.module.css makes frames absolute/animated; here the frame is part of the page flow. */
 .page .frame {
     position: relative;
-    flex: 1 0 auto;
+    flex: 1 1 auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     isolation: isolate;
+    /* The glass is drawn by <GlassBackdrop> (refracted wallpaper), not by blurring what is behind. */
+    background: none;
     animation: none;
     transition: none;
     /* backdrop-filter on the frame would trap position: fixed descendants (back to top). */
@@ -52,28 +58,13 @@
     backdrop-filter: none;
 }
 
-/* The blur lives on a pseudo-element so it does not affect the frame's descendants. */
-.page .frame::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    -webkit-backdrop-filter: blur(22px) saturate(1.9) brightness(1.06);
-    backdrop-filter: blur(22px) saturate(1.9) brightness(1.06);
-    pointer-events: none;
-}
-
 .page .titlebar {
-    position: sticky;
-    top: var(--page-gap);
-    z-index: 5;
+    position: relative;
+    flex: none;
     margin: 0 -7px;
     padding: 0 7px 0 12px;
     border-radius: 15px 15px 0 0;
-    /* Refractive glass comes from <GlassBackdrop>, which also hides the page scrolling under the bar. */
-    isolation: isolate;
-    background: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
 }
 
 .page.pageMax .titlebar,
@@ -94,15 +85,17 @@
 }
 
 .page .body {
-    flex: 1 0 auto;
+    flex: 1 1 auto;
     min-height: 0;
-    overflow: visible;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
     --ifm-background-color: var(--dk-body-bg);
     --ifm-background-surface-color: var(--dk-body-bg);
     background-color: var(--dk-body-bg);
 }
 
-/* Fixed layer for the taskbar and start menu (the shell itself scrolls with the document). */
+/* Fixed layer for the taskbar and start menu. */
 .layer {
     position: fixed;
     inset: 0;
@@ -128,4 +121,21 @@
     z-index: 1;
     min-height: 100vh;
     --ifm-navbar-height: 0px;
+}
+
+.toTop {
+    position: absolute;
+    right: 24px;
+    bottom: 22px;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--dk-glass-edge);
+    border-radius: 50%;
+    background: var(--dk-body-bg);
+    color: var(--dk-body-text);
+    box-shadow: 0 2px 10px rgba(0, 20, 60, 0.35);
+    cursor: pointer;
 }

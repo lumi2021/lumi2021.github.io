@@ -24,7 +24,7 @@
   .sidebarViewport {
     top: var(--ifm-navbar-height);
     position: sticky;
-    /* viewport minus title bar and the 46px taskbar */
-    height: calc(100vh - var(--ifm-navbar-height) - 46px);
+    /* the scrolling window body: viewport minus taskbar, gaps and title bar */
+    height: calc(100vh - var(--shell-chrome));
   }
 }
