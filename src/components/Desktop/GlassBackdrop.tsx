@@ -37,7 +37,16 @@ function imageSize(url: string): Promise<[number, number]> {
     return p;
 }
 
-export function GlassBackdrop({ radius = 15, optics }: { radius?: number; optics?: GlassOptions }) {
+export function GlassBackdrop({
+    radius = 15,
+    optics,
+    tint,
+}: {
+    radius?: number;
+    optics?: GlassOptions;
+    /** CSS `background` value painted over the bent wallpaper (a colour or gradients). */
+    tint?: string;
+}) {
     const url = useBaseUrl(WALLPAPER);
     const ref = useRef<HTMLDivElement>(null);
 
@@ -81,8 +90,11 @@ export function GlassBackdrop({ radius = 15, optics }: { radius?: number; optics
         io.observe(el);
         window.addEventListener('scroll', queue, { passive: true });
         window.addEventListener('resize', queue);
+        // Entry animations (transforms) move the box after mount; re-align once they are done.
+        const settle = window.setTimeout(queue, 300);
 
         return () => {
+            window.clearTimeout(settle);
             alive = false;
             io.disconnect();
             window.removeEventListener('scroll', queue);
@@ -95,7 +107,11 @@ export function GlassBackdrop({ radius = 15, optics }: { radius?: number; optics
     return (
         <>
             <div ref={ref} className={styles.copy} style={{ backgroundImage: `url(${url})` }} aria-hidden="true" />
-            <div className={styles.tint} aria-hidden="true" />
+            <div
+                className={styles.tint}
+                style={tint ? ({ '--glass-tint': tint } as React.CSSProperties) : undefined}
+                aria-hidden="true"
+            />
         </>
     );
 }

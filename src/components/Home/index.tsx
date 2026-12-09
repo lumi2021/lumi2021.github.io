@@ -5,6 +5,7 @@ import { profile, projects } from '@site/src/data/profile';
 import { Terminal } from '@site/src/components/Desktop/apps/Terminal';
 import { useSiteActions } from '@site/src/components/Desktop/useSiteActions';
 import { TITLES } from '@site/src/components/Desktop/labels';
+import { GlassBackdrop } from '@site/src/components/Desktop/GlassBackdrop';
 import { HomeWindow } from './HomeWindow';
 import styles from './styles.module.css';
 
@@ -23,6 +24,7 @@ export default function Home() {
                     aria-label={translate({ id: 'home.scroll', message: 'Scroll to About me' })}
                     onClick={() => actions.go('about')}
                 >
+                    <GlassBackdrop radius={20} tint="rgba(255,255,255,0.22)" optics={{ refraction: 12, bezel: 0.8, blur: 1 }} />
                     <FaChevronDown aria-hidden="true" />
                 </button>
             </div>

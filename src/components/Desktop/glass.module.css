@@ -18,12 +18,15 @@
     content: '';
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     background: rgba(6, 10, 28, 0.55);
 }
 
 .tint {
     z-index: -1;
-    background:
+    background: var(
+        --glass-tint,
         linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0.02) 62%, rgba(255, 255, 255, 0.16)),
-        var(--dk-glass-focus);
+        var(--dk-glass-focus)
+    );
 }

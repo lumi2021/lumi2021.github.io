@@ -6,6 +6,7 @@ import { translate } from '@docusaurus/Translate';
 import LocaleSwitch from '@site/src/components/LocaleSwitch';
 import { AppIcon } from './icons';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { GlassBackdrop } from './GlassBackdrop';
 import type { IconKind } from './types';
 import styles from './taskbar.module.css';
 
@@ -55,6 +56,7 @@ export function Taskbar({ startOpen, dark, onStart, onToggleTheme, items, leadin
     const logo = useBaseUrl('/img/misc/icon.svg');
     return (
         <div className={styles.bar}>
+            <GlassBackdrop radius={0} tint="var(--dk-taskbar)" optics={{ refraction: 14, bezel: 0.6, blur: 1 }} />
             <button
                 type="button"
                 className={clsx(styles.orb, startOpen && styles.orbOn)}

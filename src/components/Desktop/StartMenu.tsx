@@ -3,6 +3,7 @@ import { translate } from '@docusaurus/Translate';
 import { AppIcon } from './icons';
 import { TITLES } from './labels';
 import { profile } from '@site/src/data/profile';
+import { GlassBackdrop } from './GlassBackdrop';
 import type { IconKind, SiteActions } from './types';
 import styles from './startmenu.module.css';
 
@@ -66,6 +67,7 @@ export function StartMenu({ actions, onClose }: Props) {
         <>
             <div className={styles.backdrop} onPointerDown={onClose} />
             <div className={styles.menu} role="menu" aria-label={translate({ id: 'start.aria', message: 'Start menu' })}>
+                <GlassBackdrop radius={9} tint="var(--dk-menu-bg)" optics={{ refraction: 20, bezel: 0.3 }} />
                 <div className={styles.left}>
                     <div className={styles.list}>
                         {q ? (

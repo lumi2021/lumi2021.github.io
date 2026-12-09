@@ -10,11 +10,10 @@
     gap: 10px;
     height: 46px;
     padding: 0 8px 0 6px;
-    background: var(--dk-taskbar);
+    isolation: isolate;
+    /* Glass comes from <GlassBackdrop> (refracted wallpaper + tint), not from backdrop-filter. */
     border-top: 1px solid rgba(255, 255, 255, 0.55);
     box-shadow: 0 -4px 18px rgba(0, 20, 60, 0.35), inset 0 1.5px 0 rgba(255, 255, 255, 0.5);
-    -webkit-backdrop-filter: blur(16px) saturate(1.5);
-    backdrop-filter: blur(16px) saturate(1.5);
     color: var(--dk-taskbar-text);
 }
 

@@ -16,6 +16,7 @@ import { TITLES } from './labels';
 import { useSiteActions } from './useSiteActions';
 import Navbar from '@theme/Navbar';
 import { WINDOW_LABELS } from './labels';
+import { GlassBackdrop } from './GlassBackdrop';
 import { StartMenu } from './StartMenu';
 import { Taskbar } from './Taskbar';
 import { Wallpaper } from './Wallpaper';
@@ -91,6 +92,11 @@ export default function PageShell({ title, bodyId, bodyClassName, children }: Pr
                                 if (!(e.target as HTMLElement).closest('button')) setMaxed((v) => !v);
                             }}
                         >
+                            <GlassBackdrop
+                                radius={15}
+                                tint="linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0)), color-mix(in srgb, var(--dk-titlebar-solid) 62%, transparent)"
+                                optics={{ refraction: 18, bezel: 0.45 }}
+                            />
                             <img className={styles.titleLogo} src={logo} alt="" draggable={false} />
                             <span className={win.title}>{windowTitle}</span>
                             <div className={win.controls}>
