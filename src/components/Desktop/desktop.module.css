@@ -5,8 +5,8 @@
 .theme {
     --dk-accent: #2b7de9;
     --dk-accent-soft: rgba(43, 125, 233, 0.3);
-    --dk-glass: rgba(120, 175, 235, 0.55);
-    --dk-glass-focus: rgba(88, 150, 232, 0.72);
+    --dk-glass: rgba(140, 195, 250, 0.34);
+    --dk-glass-focus: rgba(110, 175, 250, 0.46);
     --dk-glass-edge: rgba(255, 255, 255, 0.65);
     --dk-title-text: #08203f;
     --dk-title-glow: 0 0 8px rgba(255, 255, 255, 0.9);
@@ -43,8 +43,8 @@
 :global([data-theme='dark']) .theme {
     --dk-accent: #5aa2ff;
     --dk-accent-soft: rgba(90, 162, 255, 0.3);
-    --dk-glass: rgba(30, 38, 62, 0.62);
-    --dk-glass-focus: rgba(40, 52, 92, 0.82);
+    --dk-glass: rgba(40, 52, 92, 0.38);
+    --dk-glass-focus: rgba(54, 70, 124, 0.5);
     --dk-glass-edge: rgba(255, 255, 255, 0.2);
     --dk-title-text: #e8eefc;
     --dk-title-glow: none;

@@ -3,16 +3,34 @@
     position: absolute;
     display: flex;
     flex-direction: column;
-    padding: 0 6px 6px;
-    border-radius: 9px 9px 4px 4px;
-    background: var(--dk-glass);
+    padding: 0 7px 7px;
+    border-radius: 16px;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.05) 38%, rgba(255, 255, 255, 0.02) 62%, rgba(255, 255, 255, 0.2)),
+        var(--dk-glass);
     border: 1px solid var(--dk-glass-edge);
-    box-shadow: var(--dk-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
+    /* Liquid glass: bright specular rim (stronger top-left), soft inner glow, deep soft shadow. */
+    box-shadow:
+        var(--dk-shadow),
+        inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.8),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 0 26px rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(22px) saturate(1.9) brightness(1.06);
+    backdrop-filter: blur(22px) saturate(1.9) brightness(1.06);
     transition: opacity 0.12s ease, transform 0.12s ease, left 0.14s ease, top 0.14s ease,
         width 0.14s ease, height 0.14s ease;
     animation: pop 0.14s ease-out;
+}
+
+/* Curved highlight along the top edge, like light caught by the glass. */
+.frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(120% 60% at 20% -10%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%);
+    opacity: 0.55;
+    pointer-events: none;
 }
 
 @keyframes pop {
@@ -126,7 +144,7 @@
     flex: 1;
     min-height: 0;
     overflow: auto;
-    border-radius: 2px;
+    border-radius: 10px;
     background: var(--dk-body-bg);
     color: var(--dk-body-text);
     user-select: text;

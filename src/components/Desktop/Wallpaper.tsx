@@ -3,7 +3,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './desktop.module.css';
 
 /** Wallpaper photo. If the file is missing, the SVG scenes below show through. */
-const WALLPAPER = '/img/home/wpprs/bliss.jpg';
+export const WALLPAPER = '/img/home/wpprs/bliss.jpg';
 
 /** Estrelas determinísticas: o HTML do servidor precisa ser idêntico ao do cliente. */
 function makeStars(count: number) {
@@ -147,7 +147,7 @@ export function Wallpaper() {
                     strokeWidth="2"
                 />
             </svg>
-            <div className={styles.photo} style={{ backgroundImage: `url(${photo})` }} aria-hidden="true" />
+            <div data-wallpaper="" className={styles.photo} style={{ backgroundImage: `url(${photo})` }} aria-hidden="true" />
         </>
     );
 }

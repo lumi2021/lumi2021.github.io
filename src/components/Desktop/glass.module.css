@@ -1,0 +1,29 @@
+/* Layers of a refractive glass window: the bent wallpaper copy, then the tint above it. */
+.copy,
+.tint {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.copy {
+    z-index: -2;
+    background-repeat: no-repeat;
+    /* Opaque, as the engine requires: chroma over transparent pixels over-counts alpha. */
+    background-color: #8aa6c8;
+}
+
+:global([data-theme='dark']) .copy::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 10, 28, 0.55);
+}
+
+.tint {
+    z-index: -1;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0.02) 62%, rgba(255, 255, 255, 0.16)),
+        var(--dk-glass-focus);
+}

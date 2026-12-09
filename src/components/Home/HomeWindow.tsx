@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import { VscChromeClose, VscChromeMaximize, VscChromeMinimize } from 'react-icons/vsc';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { GlassBackdrop } from '../Desktop/GlassBackdrop';
 import desktop from '../Desktop/desktop.module.css';
 import win from '../Desktop/window.module.css';
 import styles from './styles.module.css';
@@ -20,6 +21,7 @@ export function HomeWindow({ title, id, className, logo, children }: Props) {
     const src = useBaseUrl('/img/misc/icon.svg');
     return (
         <section id={id} className={clsx(win.frame, win.focused, styles.win, className)} aria-label={title}>
+            <GlassBackdrop />
             <div className={clsx(win.titlebar, desktop.chrome, styles.bar)}>
                 {logo && <img className={styles.barLogo} src={src} alt="" draggable={false} />}
                 <span className={win.title}>{title}</span>
