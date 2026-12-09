@@ -17,7 +17,7 @@ interface Props {
 
 /** A static glass window sitting on the wallpaper. The window buttons are decoration only. */
 export function HomeWindow({ title, id, className, logo, children }: Props) {
-    const src = useBaseUrl('/img/logo.svg');
+    const src = useBaseUrl('/img/misc/icon.svg');
     return (
         <section id={id} className={clsx(win.frame, win.focused, styles.win, className)} aria-label={title}>
             <div className={clsx(win.titlebar, desktop.chrome, styles.bar)}>

@@ -11,6 +11,18 @@
     min-height: 320px;
 }
 
+.hero {
+    display: grid;
+    place-items: center;
+}
+
+.banner {
+    width: min(480px, 72vw);
+    height: auto;
+    filter: drop-shadow(0 4px 14px rgba(0, 20, 60, 0.45));
+    user-select: none;
+}
+
 .cue {
     position: absolute;
     left: 50%;

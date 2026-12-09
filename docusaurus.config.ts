@@ -10,7 +10,7 @@ import path from 'node:path';
 const config: Config = {
     title: 'Lumi\'s Portifolio',
     tagline: 'lumi2021\'s cool portifolio',
-    favicon: 'img/favicon.ico',
+    favicon: 'img/misc/icon.svg',
 
     future: {
         v4: true,
@@ -65,7 +65,7 @@ const config: Config = {
     ],
 
     themeConfig: {
-        image: 'img/docusaurus-social-card.jpg',
+        image: 'img/misc/social-card.png',
 
         colorMode: {
             respectPrefersColorScheme: true,

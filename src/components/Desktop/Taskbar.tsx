@@ -52,7 +52,7 @@ interface Props {
 }
 
 export function Taskbar({ startOpen, dark, onStart, onToggleTheme, items, leading }: Props) {
-    const logo = useBaseUrl('/img/logo.svg');
+    const logo = useBaseUrl('/img/misc/icon.svg');
     return (
         <div className={styles.bar}>
             <button

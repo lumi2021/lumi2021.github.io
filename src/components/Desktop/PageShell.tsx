@@ -48,7 +48,7 @@ function useSection(): string {
 }
 
 export default function PageShell({ title, bodyId, bodyClassName, children }: Props) {
-    const logo = useBaseUrl('/img/logo.svg');
+    const logo = useBaseUrl('/img/misc/icon.svg');
     const actions = useSiteActions();
     const { dark } = actions;
     const drawer = useNavbarMobileSidebar();

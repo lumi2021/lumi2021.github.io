@@ -1,5 +1,6 @@
 import { FaChevronDown, FaExternalLinkAlt } from 'react-icons/fa';
 import { translate } from '@docusaurus/Translate';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import { profile, projects } from '@site/src/data/profile';
 import { Terminal } from '@site/src/components/Desktop/apps/Terminal';
 import { useSiteActions } from '@site/src/components/Desktop/useSiteActions';
@@ -10,10 +11,12 @@ import styles from './styles.module.css';
 /** The first screen is just the wallpaper; the windows come below it. */
 export default function Home() {
     const actions = useSiteActions();
+    const banner = useBaseUrl('/img/logo.svg');
 
     return (
         <div className={styles.home}>
             <div className={styles.hero}>
+                <img className={styles.banner} src={banner} alt={profile.name} draggable={false} />
                 <button
                     type="button"
                     className={styles.cue}
