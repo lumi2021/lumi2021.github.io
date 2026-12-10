@@ -1,0 +1,222 @@
+/* Explorer chrome for the docs: toolbar, address bar, details list, status bar and tree icons. */
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: var(--ex-toolbar-h);
+    padding: 0 8px;
+    border-bottom: 1px solid var(--dk-body-line);
+    background: linear-gradient(180deg, var(--ex-bar-top), var(--ex-bar-bottom));
+}
+
+.nav {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: none;
+    color: var(--dk-body-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.nav:hover:not(:disabled) {
+    border-color: var(--ex-hover-edge);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), var(--ex-hover));
+}
+
+.nav:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.address {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 28px;
+    margin-left: 6px;
+    padding: 0 10px;
+    border: 1px solid var(--dk-body-line);
+    border-radius: 4px;
+    background: var(--dk-body-bg);
+    overflow: hidden;
+}
+
+.address ol {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.address li {
+    display: contents;
+}
+
+.address a,
+.address span {
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: var(--dk-body-text);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.address a:hover {
+    background: var(--ex-hover);
+}
+
+.sep {
+    flex: none;
+    font-size: 8px;
+    opacity: 0.55;
+}
+
+.status {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    height: var(--ex-status-h);
+    padding: 0 12px;
+    border-top: 1px solid var(--dk-body-line);
+    background: linear-gradient(180deg, var(--ex-bar-top), var(--ex-bar-bottom));
+    color: var(--dk-body-muted);
+    font-size: 12px;
+}
+
+/* Details view of a folder. */
+.list {
+    display: table;
+    width: 100%;
+    margin: 28px 0 8px;
+    border-collapse: collapse;
+    border: 1px solid var(--dk-body-line);
+    font-size: 14px;
+}
+
+.list th {
+    padding: 5px 10px;
+    border-right: 1px solid var(--dk-body-line);
+    border-bottom: 1px solid var(--dk-body-line);
+    background: linear-gradient(180deg, var(--ex-bar-top), var(--ex-bar-bottom));
+    color: var(--dk-body-muted);
+    font-weight: 500;
+    text-align: left;
+}
+
+.list td {
+    padding: 4px 10px;
+    border: 0;
+    background: none;
+    color: var(--dk-body-muted);
+}
+
+.list tr {
+    border: 0;
+    background: none !important;
+}
+
+.list tbody tr:hover td {
+    background: var(--ex-hover);
+}
+
+.list tbody tr:hover td:first-child {
+    box-shadow: inset 1px 0 var(--ex-hover-edge);
+}
+
+.name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dk-body-text);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.name:hover {
+    text-decoration: underline;
+}
+
+/* The explorer frame: navigation pane (the sidebar) + content, between toolbar and status bar. */
+.explorer {
+    --ex-toolbar-h: 40px;
+    --ex-status-h: 26px;
+    --ex-bar-top: #f4f8fd;
+    --ex-bar-bottom: #dde8f6;
+    --ex-hover: #e3effc;
+    --ex-hover-edge: #a8c8ee;
+    --ex-selected: linear-gradient(180deg, #f2f7fd, #cfe1f7);
+    --ex-folder: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27b%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23f9dc86%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23e8a93c%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M1.5%203.5a1%201%200%200%201%201-1h3.6l1.4%201.5h6a1%201%200%200%201%201%201v7.5a1%201%200%200%201-1%201h-11a1%201%200%200%201-1-1z%27%20fill%3D%27%23d49a2c%27%2F%3E%3Cpath%20d%3D%27M1.5%206a1%201%200%200%201%201-1h11a1%201%200%200%201%201%201v6.5a1%201%200%200%201-1%201h-11a1%201%200%200%201-1-1z%27%20fill%3D%27url%28%23b%29%27%20stroke%3D%27%23c58a22%27%20stroke-width%3D%27.6%27%2F%3E%3C%2Fsvg%3E");
+    --ex-file: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M3.5%201.5h6l3.5%203.5v9a.5.5%200%200%201-.5.5h-9a.5.5%200%200%201-.5-.5v-12a.5.5%200%200%201%20.5-.5z%27%20fill%3D%27%23fff%27%20stroke%3D%27%238a9bb5%27%20stroke-width%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M9.5%201.5V5H13%27%20fill%3D%27%23dbe6f5%27%20stroke%3D%27%238a9bb5%27%20stroke-width%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M5%207.5h6M5%209.5h6M5%2011.5h4%27%20stroke%3D%27%235b8bd0%27%20stroke-width%3D%27.9%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+    --ifm-navbar-height: var(--ex-toolbar-h);
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+:global([data-theme='dark']) .explorer {
+    --ex-bar-top: #2b3347;
+    --ex-bar-bottom: #202637;
+    --ex-hover: #2f3c58;
+    --ex-hover-edge: #4a6290;
+    --ex-selected: linear-gradient(180deg, #34456a, #263556);
+}
+
+.pane {
+    display: flex;
+    flex: 1 0 auto;
+}
+
+/* Navigation pane: tree rows with folder/document icons. */
+.explorer :global(.menu) {
+    background: linear-gradient(180deg, var(--ex-bar-top), transparent 180px);
+}
+
+.explorer :global(.menu__link) {
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding: 2px 8px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.explorer :global(.menu__link)::before {
+    content: '';
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background: var(--ex-file) center / contain no-repeat;
+}
+
+.explorer :global(.menu__link--sublist)::before {
+    background-image: var(--ex-folder);
+}
+
+.explorer :global(.menu__link:hover) {
+    border-color: var(--ex-hover-edge);
+    background: var(--ex-hover);
+}
+
+.explorer :global(.menu__link--active:not(.menu__link--sublist)) {
+    border-color: var(--ex-hover-edge);
+    background: var(--ex-selected);
+    color: var(--dk-body-text);
+}

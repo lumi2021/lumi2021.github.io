@@ -478,5 +478,50 @@
   },
   "desktop.app.home": {
     "message": "Início"
+  },
+  "shell.top": {
+    "message": "Voltar ao topo"
+  },
+  "explorer.col.name": {
+    "message": "Nome"
+  },
+  "explorer.col.type": {
+    "message": "Tipo"
+  },
+  "explorer.col.desc": {
+    "message": "Descrição"
+  },
+  "explorer.type.folder": {
+    "message": "Pasta"
+  },
+  "explorer.type.doc": {
+    "message": "Documento"
+  },
+  "explorer.item": {
+    "message": "1 item"
+  },
+  "explorer.items": {
+    "message": "{n} itens"
+  },
+  "explorer.root": {
+    "message": "Posts"
+  },
+  "explorer.toolbar": {
+    "message": "Navegação"
+  },
+  "explorer.back": {
+    "message": "Voltar"
+  },
+  "explorer.forward": {
+    "message": "Avançar"
+  },
+  "explorer.up": {
+    "message": "Subir um nível"
+  },
+  "explorer.address": {
+    "message": "Endereço"
+  },
+  "home.scroll": {
+    "message": "Scroll to About me"
   }
 }

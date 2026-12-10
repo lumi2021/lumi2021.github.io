@@ -109,5 +109,5 @@
 
 /* The sticky table of contents must fit in the scrolling window body, not the viewport. */
 .theme-doc-toc-desktop {
-  max-height: calc(100vh - var(--shell-chrome) - 2rem);
+  max-height: calc(100vh - var(--shell-chrome) - var(--ifm-navbar-height) - var(--ex-status-h, 0px) - 2rem);
 }
