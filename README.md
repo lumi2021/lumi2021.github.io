@@ -18,6 +18,16 @@ npm run start
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
 
+The dev server serves **one locale at a time**, so the language button only works for the locale being served:
+
+| Command | Serves |
+| --- | --- |
+| `npm run start` | English at `http://localhost:3000/` |
+| `npm run start:pt` | Portuguese at `http://localhost:3000/pt/` |
+| `npm run start:all` | Production build of every locale, with a working language switch (no live reload) |
+
+Clicking "PT" under plain `npm run start` leads to a "Page Not Found" for that reason; use one of the other commands to test translations.
+
 ## Build
 
 ```bash
