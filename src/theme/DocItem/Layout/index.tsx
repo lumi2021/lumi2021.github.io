@@ -9,7 +9,7 @@ import DocItemFooter from "@theme/DocItem/Footer";
 import DocItemTOCMobile from "@theme/DocItem/TOC/Mobile";
 import DocItemTOCDesktop from "@theme/DocItem/TOC/Desktop";
 import DocItemContent from "@theme/DocItem/Content";
-import DocBreadcrumbs from "@theme/DocBreadcrumbs";
+import { FolderListing } from "@site/src/components/Explorer/FolderListing";
 import ContentVisibility from "@theme/ContentVisibility";
 import type { Props } from "@theme/DocItem/Layout";
 
@@ -52,10 +52,10 @@ export default function DocItemLayout({ children }: Props): ReactNode {
                 <div className={styles.docItemContainer}>
                     <article>
 
-                        <DocBreadcrumbs />
                         <DocVersionBadge />
                         {docTOC.mobile}
                         <DocItemContent>{children}</DocItemContent>
+                        <FolderListing />
                         <DocItemFooter />
 
                     </article>

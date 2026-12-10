@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { FaBars } from 'react-icons/fa';
 import {
@@ -8,6 +8,7 @@ import {
     VscChromeRestore,
 } from 'react-icons/vsc';
 import { useLocation } from '@docusaurus/router';
+import { FaArrowUp } from 'react-icons/fa';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useNavbarMobileSidebar } from '@docusaurus/theme-common/internal';
@@ -57,6 +58,19 @@ export default function PageShell({ title, bodyId, bodyClassName, children }: Pr
 
     const [startOpen, setStartOpen] = useState(false);
     const [maxed, setMaxed] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    const bodyRef = useRef<HTMLDivElement>(null);
+    const { pathname, hash } = useLocation();
+
+    // The window body is the scroller, so the router's window.scrollTo(0, 0) does nothing:
+    // reset (or jump to the anchor) here whenever the route changes.
+    useEffect(() => {
+        const body = bodyRef.current;
+        if (!body) return;
+        const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+        if (target) target.scrollIntoView();
+        else body.scrollTop = 0;
+    }, [pathname, hash]);
 
     const current: NavTarget = section === 'posts' ? 'posts' : section === 'blog' ? 'blog' : 'home';
     const isHome = section === '';
@@ -86,17 +100,13 @@ export default function PageShell({ title, bodyId, bodyClassName, children }: Pr
             ) : (
                 <div className={clsx(styles.page, maxed && styles.pageMax)}>
                     <div className={clsx(win.frame, win.focused, styles.frame)} role="region" aria-label={windowTitle}>
+                        <GlassBackdrop radius={15} optics={{ refraction: 24, bezel: 0.12, blur: 1.5 }} />
                         <div
                             className={clsx(win.titlebar, desktop.chrome, styles.titlebar)}
                             onDoubleClick={(e) => {
                                 if (!(e.target as HTMLElement).closest('button')) setMaxed((v) => !v);
                             }}
                         >
-                            <GlassBackdrop
-                                radius={15}
-                                tint="linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0)), color-mix(in srgb, var(--dk-titlebar-solid) 62%, transparent)"
-                                optics={{ refraction: 18, bezel: 0.45 }}
-                            />
                             <img className={styles.titleLogo} src={logo} alt="" draggable={false} />
                             <span className={win.title}>{windowTitle}</span>
                             <div className={win.controls}>
@@ -122,9 +132,29 @@ export default function PageShell({ title, bodyId, bodyClassName, children }: Pr
                             </div>
                         </div>
 
-                        <div id={bodyId} className={clsx(win.body, styles.body, bodyClassName)}>
+                        <div
+                            id={bodyId}
+                            ref={bodyRef}
+                            className={clsx(win.body, styles.body, bodyClassName)}
+                            onScroll={(e) => {
+                                setScrolled(e.currentTarget.scrollTop > 400);
+                                // Docusaurus (TOC highlight, ...) listens to document scroll events;
+                                // element scrolls do not bubble, so forward them.
+                                document.dispatchEvent(new Event('scroll'));
+                            }}
+                        >
                             {children}
                         </div>
+                        {scrolled && (
+                            <button
+                                type="button"
+                                className={styles.toTop}
+                                aria-label={translate({ id: 'shell.top', message: 'Scroll to top' })}
+                                onClick={() => bodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
+                            >
+                                <FaArrowUp aria-hidden="true" />
+                            </button>
+                        )}
                     </div>
                 </div>
             )}
