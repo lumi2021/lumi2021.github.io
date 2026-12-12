@@ -116,6 +116,7 @@
     border-radius: 16px;
     border: 2px solid rgba(255, 255, 255, 0.85);
     background: linear-gradient(160deg, #7cc4ff, #2a62cf);
+    background-size: cover;
     color: #fff;
     font-size: 34px;
     font-weight: 700;

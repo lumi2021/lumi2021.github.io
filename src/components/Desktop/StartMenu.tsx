@@ -106,7 +106,7 @@ export function StartMenu({ actions, onClose }: Props) {
 
                 <div className={styles.right}>
                     <div className={styles.user}>
-                        <span className={styles.avatar}>{profile.name.charAt(0)}</span>
+                        <div className={styles.avatar} style={{ backgroundImage: `url(${profile.avatar})` }}></div>
                         <div>
                             <div className={styles.userName}>{profile.name}</div>
                             <div className={styles.userHandle}>@{profile.handle}</div>

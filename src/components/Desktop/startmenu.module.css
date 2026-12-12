@@ -140,6 +140,7 @@
     border-radius: 9px;
     border: 2px solid rgba(255, 255, 255, 0.8);
     background: linear-gradient(160deg, #7cc4ff, #2a62cf);
+    background-size: cover;
     color: #fff;
     font-size: 20px;
     font-weight: 700;

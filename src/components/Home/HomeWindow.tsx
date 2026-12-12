@@ -11,12 +11,10 @@ interface Props {
     title: string;
     id?: string;
     className?: string;
-    /** Show the site logo in the title bar (the big windows); cards leave it out. */
     logo?: boolean;
     children: ReactNode;
 }
 
-/** A static glass window sitting on the wallpaper. The window buttons are decoration only. */
 export function HomeWindow({ title, id, className, logo, children }: Props) {
     const src = useBaseUrl('/img/misc/icon.svg');
     return (

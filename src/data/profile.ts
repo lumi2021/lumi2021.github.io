@@ -15,6 +15,7 @@ export const profile = {
     handle: 'lumi2021',
     tagline: translate({ id: 'profile.tagline', message: 'Personal portfolio' }),
     github: 'https://github.com/lumi2021',
+    avatar: 'https://github.com/lumi2021.png?size=512',
     about: [
         translate({
             id: 'profile.about.1',
@@ -28,33 +29,32 @@ export const profile = {
     ],
 };
 
-// TODO: replace with your real projects.
 export const projects: Project[] = [
     {
-        name: translate({ id: 'profile.project.1.name', message: 'Sample project 1' }),
+        name: translate({ id: 'profile.project.SharpNES.name', message: 'SharpNES' }),
         description: translate({
-            id: 'profile.project.1.desc',
-            message: 'Describe here what the project does and why it exists.',
+            id: 'profile.project.SharpNES.desc',
+            message: 'Emulator of the 6502 8-bit processor and the Nintendo Entreteniment System console components',
         }),
-        tags: ['TypeScript', 'Web'],
-        href: 'https://github.com/lumi2021',
+        tags: ['6502', '6502-Emulation', 'emulator', 'graphics', 'nintendo', 'C#'],
+        href: 'https://github.com/lumi2021/SharpNES',
     },
     {
-        name: translate({ id: 'profile.project.2.name', message: 'Sample project 2' }),
+        name: translate({ id: 'profile.project.LA16.name', message: 'LA-16' }),
         description: translate({
-            id: 'profile.project.2.desc',
-            message: 'Another short description, one or two lines long.',
+            id: 'profile.project.LA16.desc',
+            message: 'My 16 bit CPU architecture',
         }),
-        tags: ['C#', '.NET'],
-        href: 'https://github.com/lumi2021',
+        tags: [],
+        href: 'https://github.com/lumi2021/lumi-architecture-16',
     },
     {
-        name: translate({ id: 'profile.project.3.name', message: 'Sample project 3' }),
+        name: translate({ id: 'profile.project.Anthragon.name', message: 'Anthragon' }),
         description: translate({
-            id: 'profile.project.3.desc',
-            message: 'One more project to fill the folder.',
+            id: 'profile.project.Anthragon.desc',
+            message: 'Operating system prototype built in zig',
         }),
-        tags: ['Zig', 'Embedded'],
-        href: 'https://github.com/lumi2021',
+        tags: ['low-level', 'operating-system', 'zig'],
+        href: 'https://github.com/Anthragon/Distribution',
     },
 ];

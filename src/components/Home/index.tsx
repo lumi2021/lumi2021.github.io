@@ -33,9 +33,7 @@ export default function Home() {
                 <HomeWindow id="about" title={TITLES.about} logo className={styles.wide}>
                     <div className={styles.about}>
                         <div className={styles.head}>
-                            <span className={styles.avatar} aria-hidden="true">
-                                {profile.name.charAt(0)}
-                            </span>
+                            <div className={styles.avatar} style={{ backgroundImage: `url(${profile.avatar})` }}></div>
                             <div>
                                 <h1 className={styles.name}>{profile.name}</h1>
                                 <p className={styles.sub}>

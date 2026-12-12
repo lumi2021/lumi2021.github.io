@@ -8,23 +8,23 @@
   "profile.about.2": {
     "message": "Veja os projetos abaixo, leia os posts e o blog, ou experimente o terminal."
   },
-  "profile.project.1.name": {
-    "message": "Projeto de exemplo 1"
+  "profile.project.SharpNES.name": {
+    "message": "SharpNESS"
   },
-  "profile.project.1.desc": {
-    "message": "Descreva aqui o que o projeto faz e por que ele existe."
+  "profile.project.SharpNES.desc": {
+    "message": "Emuladro do processador 8-bit 6502 e dos componentes do console Nintendo Entreteniment System"
   },
-  "profile.project.2.name": {
-    "message": "Projeto de exemplo 2"
+  "profile.project.LA16.name": {
+    "message": "LA16"
   },
-  "profile.project.2.desc": {
-    "message": "Outra descrição curta, de uma ou duas linhas."
+  "profile.project.LA16.desc": {
+    "message": "Minha arquitetura de CPU 16-bits"
   },
-  "profile.project.3.name": {
-    "message": "Projeto de exemplo 3"
+  "profile.project.Anthragon.name": {
+    "message": "Anthragon"
   },
-  "profile.project.3.desc": {
-    "message": "Mais um projeto para preencher a pasta."
+  "profile.project.Anthragon.desc": {
+    "message": "Protótipo de sistema operacional feito em zig"
   },
   "home.title": {
     "message": "Início"
